@@ -23,9 +23,9 @@ Incluye una API REST (Flask + MySQL) y un panel web.
 
 ## Tecnologías
 
-**Android:** Java · MVVM · Room · Retrofit · WorkManager · FCM · Google Maps
-**API:** Python · Flask · SQLAlchemy · JWT · MySQL
-**Panel web:** HTML · CSS · JavaScript · Leaflet
+- **Android:** Java · MVVM · Room · Retrofit · WorkManager · FCM · Google Maps
+- **API:** Python · Flask · SQLAlchemy · JWT · MySQL
+- **Panel web:** HTML · CSS · JavaScript · Leaflet
 
 Diagramas: [arquitectura](docs/diagramas/1_arquitectura.png) · [modelo de datos](docs/diagramas/2_modelo_er.png) ·
 [ciclo del asiento](docs/diagramas/3_estados_asiento.png) · [sincronización](docs/diagramas/4_flujo_sincronizacion.png)
