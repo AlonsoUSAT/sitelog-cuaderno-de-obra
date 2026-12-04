@@ -6,6 +6,19 @@ sin señal, y cada asiento cerrado queda sellado y verificable con un código QR
 
 Incluye una **API REST** (Flask + MySQL) y un **panel web** de monitoreo.
 
+## Demo
+
+<p align="center">
+  <img src="docs/demo/sitelog_demo.gif" width="300"
+       alt="Registro con geocerca, envío sin conexión y verificación del sello con QR en SiteLog">
+</p>
+
+**[▶ Ver el video completo (3:15, MP4)](docs/demo/SiteLog_demo.mp4)**: recorrido por los tres roles con datos de
+demostración. El Residente registra con geocerca y sin conexión y reporta una incidencia con foto; el Supervisor
+observa, absuelve y sella; se verifica el QR y el Administrador revisa el panel y los usuarios.
+
+## Arquitectura
+
 ![Arquitectura](docs/diagramas/1_arquitectura.png)
 
 ## Funcionalidades
@@ -42,7 +55,7 @@ Diagramas: [arquitectura](docs/diagramas/1_arquitectura.png) · [modelo entidad�
 | [`android/`](android/) | App Android | [android/README.md](android/README.md) |
 | [`api/`](api/) | API REST, script SQL, colección Postman y contrato de la API | [api/README.md](api/README.md) · [CONTRATO_API.md](api/CONTRATO_API.md) |
 | [`panel-web/`](panel-web/) | Panel web de monitoreo y página pública `/verificar/{token}` | [panel-web/README.md](panel-web/README.md) |
-| [`docs/`](docs/) | Diagramas | — |
+| [`docs/`](docs/) | Diagramas y video de demostración | — |
 
 ## Requisitos previos
 
