@@ -1,10 +1,7 @@
 # SiteLog — Cuaderno de Obra digital
 
-App Android para llevar el **Cuaderno de Obra** de una construcción desde el celular: los residentes y
-supervisores registran asientos (consultas, notificaciones, instrucciones) desde el frente de obra, incluso
-sin señal, y cada asiento cerrado queda sellado y verificable con un código QR.
-
-Incluye una **API REST** (Flask + MySQL) y un **panel web** de monitoreo.
+App Android para llevar el **Cuaderno de Obra** desde el frente de trabajo, incluso sin señal.
+Incluye una API REST (Flask + MySQL) y un panel web.
 
 ## Demo
 
@@ -13,40 +10,25 @@ Incluye una **API REST** (Flask + MySQL) y un **panel web** de monitoreo.
        alt="Registro con geocerca, envío sin conexión y verificación del sello con QR en SiteLog">
 </p>
 
-**[▶ Ver el video completo (3:15, MP4)](docs/demo/SiteLog_demo.mp4)**: recorrido por los tres roles con datos de
-demostración. El Residente registra con geocerca y sin conexión y reporta una incidencia con foto; el Supervisor
-observa, absuelve y sella; se verifica el QR y el Administrador revisa el panel y los usuarios.
-
-## Arquitectura
-
-![Arquitectura](docs/diagramas/1_arquitectura.png)
+<p align="center"><b><a href="docs/demo/SiteLog_demo.mp4">▶ Ver el video completo (3:15)</a></b></p>
 
 ## Funcionalidades
 
-- **Tres roles con permisos propios:** Administrador (obras, frentes, usuarios), Residente (registra y subsana)
-  y Supervisor (observa, absuelve, da instrucciones).
-- **Ciclo de vida del asiento:** Borrador → Registrado → Observado → Cerrado, con número correlativo oficial
-  asignado por el servidor e historial de estados de solo inserción.
-- **Geocercas:** un asiento solo se envía si la ubicación del celular, sumada a la precisión del GPS, cae dentro
-  del radio del frente (d + a ≤ r).
-- **Trabajo sin conexión:** los asientos se guardan en Room y WorkManager los envía al volver la red. El
-  reenvío es idempotente (`uuid_operacion`), así que un corte de señal nunca duplica un asiento.
-- **Integridad verificable:** al cerrarse, cada asiento recibe un hash SHA-256 de su contenido y un sello HMAC;
-  su ficha imprimible lleva un QR que cualquiera puede escanear para comprobar si fue alterado.
-- **Incidencias con evidencia fotográfica:** fotos comprimidas en el celular y con su huella SHA-256.
-- **Notificaciones push (FCM) con deep link:** la notificación abre directamente el asiento.
-- **Panel web:** indicadores, mapa de frentes con sus geocercas y verificación pública de fichas.
+- **Tres roles:** Administrador, Residente y Supervisor.
+- **Geocercas:** solo se registra dentro del radio del frente de obra.
+- **Modo sin conexión:** los asientos se guardan en el celular y se envían solos al volver la red.
+- **Asientos sellados:** SHA-256 + HMAC, verificables con un código QR.
+- **Incidencias con foto** y **notificaciones push**.
+- **Panel web** de monitoreo con mapa de frentes.
 
 ## Tecnologías
 
-| Parte | Tecnologías |
-|---|---|
-| App Android | Java, MVVM, Navigation, Room, Retrofit + OkHttp, WorkManager, Firebase Cloud Messaging, Google Maps SDK, ZXing, Material Components |
-| API REST | Python, Flask, SQLAlchemy, Flask-JWT-Extended, MySQL 8 (triggers de inmutabilidad), pytest |
-| Panel web | HTML, CSS y JavaScript sin frameworks, Leaflet + OpenStreetMap |
+**Android:** Java · MVVM · Room · Retrofit · WorkManager · FCM · Google Maps
+**API:** Python · Flask · SQLAlchemy · JWT · MySQL
+**Panel web:** HTML · CSS · JavaScript · Leaflet
 
-Diagramas: [arquitectura](docs/diagramas/1_arquitectura.png) · [modelo entidad–relación](docs/diagramas/2_modelo_er.png) ·
-[ciclo del asiento](docs/diagramas/3_estados_asiento.png) · [sincronización offline](docs/diagramas/4_flujo_sincronizacion.png)
+Diagramas: [arquitectura](docs/diagramas/1_arquitectura.png) · [modelo de datos](docs/diagramas/2_modelo_er.png) ·
+[ciclo del asiento](docs/diagramas/3_estados_asiento.png) · [sincronización](docs/diagramas/4_flujo_sincronizacion.png)
 
 ## Estructura del repositorio
 
