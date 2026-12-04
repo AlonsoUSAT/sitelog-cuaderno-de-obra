@@ -6,11 +6,14 @@ Incluye una API REST (Flask + MySQL) y un panel web.
 ## Demo
 
 <p align="center">
-  <img src="docs/demo/sitelog_demo.gif" width="300"
-       alt="Registro con geocerca, envío sin conexión y verificación del sello con QR en SiteLog">
+  <a href="https://youtu.be/heyp7uVKpAw">
+    <img src="docs/demo/sitelog_demo.gif" width="300"
+         alt="Registro con geocerca, envío sin conexión y verificación del sello con QR en SiteLog">
+  </a>
 </p>
 
-<p align="center"><b><a href="docs/demo/SiteLog_demo.mp4">▶ Ver el video completo (3:15)</a></b></p>
+<p align="center"><b><a href="https://youtu.be/heyp7uVKpAw">▶ Ver el video completo en YouTube (3:15)</a></b><br>
+<sub>o descárgalo en <a href="docs/demo/SiteLog_demo.mp4">MP4</a></sub></p>
 
 ## Funcionalidades
 
