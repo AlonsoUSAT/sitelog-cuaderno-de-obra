@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Estado "Offline": la lista sigue disponible desde Room. -->
+    <include
+        android:id="@+id/bannerSync"
+        layout="@layout/view_banner_sync" />
+
+    <!-- Flujo 3: el Supervisor ve sus obras con filtros por estado e indicador de plazo vencido. -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/grupoFiltrosObras"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/espacio_l"
+            android:paddingVertical="@dimen/espacio_xs"
+            app:singleLine="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFiltroEstadoObra"
+                style="@style/Widget.SiteLog.ChipFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filtro_estado"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconVisible="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFiltroVencidoObra"
+                style="@style/Widget.SiteLog.ChipFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/indicador_plazo_vencido" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipLimpiarFiltrosObra"
+                style="@style/Widget.SiteLog.ChipAccion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filtro_limpiar"
+                android:visibility="gone" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvObras"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="@dimen/espacio_s"
+                android:paddingBottom="@dimen/espacio_xl"
+                tools:listitem="@layout/item_obra" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/pbCargando"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <!-- NestedScrollView permite el gesto Pull-to-Refresh también en los estados vacío y error. -->
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/scrollEstados"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <include
+                        android:id="@+id/estadoVacio"
+                        layout="@layout/view_estado_vacio"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/estadoError"
+                        layout="@layout/view_estado_error"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <!-- Solo el Administrador registra obras -->
+            <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+                android:id="@+id/fabNuevaObra"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="@dimen/espacio_l"
+                android:text="@string/obra_nueva_boton"
+                android:textAllCaps="false"
+                android:visibility="gone"
+                app:icon="@drawable/ic_add"
+                tools:visibility="visible" />
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

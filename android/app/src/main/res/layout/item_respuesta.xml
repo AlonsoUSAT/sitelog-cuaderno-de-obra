@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Respuesta (absolución / observación / conformidad) o entrada de historial -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.SiteLog.Tarjeta"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/espacio_s">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_m">
+
+        <TextView
+            android:id="@+id/tvEncabezado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SiteLog.InterfazMedio"
+            android:textColor="@color/text_primary"
+            tools:text="Absolución" />
+
+        <TextView
+            android:id="@+id/tvTexto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Interfaz"
+            android:textColor="@color/text_primary"
+            android:textIsSelectable="true"
+            tools:text="Se absuelve aprobando el procedimiento propuesto." />
+
+        <TextView
+            android:id="@+id/tvPie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            tools:text="Ing. Diana Salazar · 06/11/2026 09:15" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

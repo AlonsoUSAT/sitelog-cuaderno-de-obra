@@ -1,0 +1,12 @@
+Flask>=3.0.0
+Flask-SQLAlchemy>=3.1.0
+# Versión fija: en Windows con «Control inteligente de aplicaciones», la DLL de SQLAlchemy 2.1.9 queda
+# bloqueada y Flask no puede importar la app («No such command 'init-db'»). 2.1.8 está probada.
+SQLAlchemy==2.1.8
+Flask-JWT-Extended>=4.6.0
+Flask-Cors>=4.0.0
+PyMySQL>=1.1.0
+cryptography>=42.0.0
+python-dotenv>=1.0.0
+Werkzeug>=3.0.0
+qrcode>=7.4

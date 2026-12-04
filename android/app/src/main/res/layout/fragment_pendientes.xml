@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Sin red o error al actualizar: se sigue mostrando lo guardado en Room. -->
+    <TextView
+        android:id="@+id/tvAviso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/crema_soft"
+        android:paddingHorizontal="@dimen/espacio_l"
+        android:paddingVertical="@dimen/espacio_s"
+        android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+        android:textColor="@color/text_primary"
+        android:visibility="gone"
+        tools:text="Mostrando lo guardado en el dispositivo: sin conexión"
+        tools:visibility="visible" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvPendientes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="@dimen/espacio_s"
+                android:paddingBottom="@dimen/espacio_xl"
+                tools:listitem="@layout/item_asiento" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/pbCargando"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <!-- NestedScrollView permite el gesto Pull-to-Refresh también en los estados vacío y error. -->
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/scrollEstados"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <include
+                        android:id="@+id/estadoVacio"
+                        layout="@layout/view_estado_vacio"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/estadoError"
+                        layout="@layout/view_estado_error"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </androidx.core.widget.NestedScrollView>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pantallas de 600 dp o más de ancho (tablet o teléfono en horizontal): una fila por grupo. -->
+    <integer name="columnas_kpi">3</integer>
+</resources>

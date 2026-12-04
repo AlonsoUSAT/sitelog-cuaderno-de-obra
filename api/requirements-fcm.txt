@@ -1,0 +1,3 @@
+# Opcional: notificaciones push reales con Firebase Cloud Messaging.
+# Sin esto la API funciona igual y registra los eventos en notificaciones_log como SKIPPED_SIN_CREDENCIALES.
+firebase-admin>=6.5.0

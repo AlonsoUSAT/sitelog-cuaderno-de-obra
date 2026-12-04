@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generado: rascacielos en construcción con grúa torre (logo de SiteLog). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.56" android:translateY="17.34" android:scaleX="0.78" android:scaleY="0.78">
+    <!-- Suelo -->
+        <path android:fillColor="#1C1B1A" android:pathData="M10,86.0h76v3h-76z" />
+        <!-- Torre: un path por piso (se animan de abajo hacia arriba) -->
+        <path android:name="piso_1" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,79.8h28.0v6.2h-28.0zM33.0,81.39999999999999h5v3.2h-5zM41.5,81.39999999999999h5v3.2h-5zM50.0,81.39999999999999h5v3.2h-5z" />
+        <path android:name="piso_2" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,72.8h28.0v6.2h-28.0zM33.0,74.39999999999999h5v3.2h-5zM41.5,74.39999999999999h5v3.2h-5zM50.0,74.39999999999999h5v3.2h-5z" />
+        <path android:name="piso_3" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,65.8h28.0v6.2h-28.0zM33.0,67.39999999999999h5v3.2h-5zM41.5,67.39999999999999h5v3.2h-5zM50.0,67.39999999999999h5v3.2h-5z" />
+        <path android:name="piso_4" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,58.8h28.0v6.2h-28.0zM33.0,60.4h5v3.2h-5zM41.5,60.4h5v3.2h-5zM50.0,60.4h5v3.2h-5z" />
+        <path android:name="piso_5" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,51.8h28.0v6.2h-28.0zM33.0,53.4h5v3.2h-5zM41.5,53.4h5v3.2h-5zM50.0,53.4h5v3.2h-5z" />
+        <path android:name="piso_6" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,44.8h28.0v6.2h-28.0zM33.0,46.4h5v3.2h-5zM41.5,46.4h5v3.2h-5zM50.0,46.4h5v3.2h-5z" />
+        <path android:name="piso_7" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,37.8h28.0v6.2h-28.0zM33.0,39.4h5v3.2h-5zM41.5,39.4h5v3.2h-5zM50.0,39.4h5v3.2h-5z" />
+        <path android:name="piso_8" android:fillColor="#F28C5B" android:fillAlpha="1"
+            android:fillType="evenOdd" android:pathData="M30.0,30.8h3v6.2h-3z M55.0,30.8h3v6.2h-3z M41.0,32.8h3v4.2h-3z M30.0,30.8h28.0v1.6h-28.0z" />
+        <!-- Grúa torre: mástil, celosía, pluma, contrapluma, cabina y tirantes -->
+        <group android:name="grua">
+            <path android:fillColor="#F7C948" android:pathData="M66,14h4v72.0h-4z" />
+            <path android:strokeColor="#1C1B1A" android:strokeWidth="0.8" android:pathData="M66,20L70,26L66,32L70,38L66,44L70,50L66,56L70,62L66,68L70,74L66,80L70,86" />
+            <path android:fillColor="#F7C948" android:pathData="M22,12h58v3.5h-58z M66,12L68,5L70,12z" />
+            <path android:strokeColor="#1C1B1A" android:strokeWidth="0.7" android:pathData="M68,5L24,12 M68,5L79,12" />
+            <path android:fillColor="#1C1B1A" android:pathData="M73,15.5h7v5h-7z M61.5,15.5h4.5v4h-4.5z M36.5,15.5h4v2h-4z" />
+        </group>
+        <!-- Gancho con la viga (baja durante la animación) -->
+        <group android:name="gancho" android:translateY="0">
+            <path android:strokeColor="#1C1B1A" android:strokeWidth="0.8" android:pathData="M38.5,17.5V22" />
+            <path android:fillColor="#1C1B1A" android:pathData="M36,22h5v3h-5z" />
+            <path android:strokeColor="#1C1B1A" android:strokeWidth="0.6" android:pathData="M38.5,25L32,27.2 M38.5,25L45,27.2" />
+            <path android:fillColor="#F7C948" android:pathData="M30.5,27.2h16v1.8h-16z" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Administrador: alta de obras y frentes, responsables y obras anteriores (solo lectura). -->
+<resources>
+    <!-- Nueva obra -->
+    <string name="obra_nueva_titulo">Nueva obra</string>
+    <string name="obra_nueva_boton">Agregar obra</string>
+    <string name="obra_nueva_seccion_datos">Datos de la obra</string>
+    <string name="obra_nueva_codigo">Código de contrato</string>
+    <string name="obra_nueva_codigo_ayuda">Único. Por ejemplo: OBRA-2026-LAM-03</string>
+    <string name="obra_nueva_nombre">Nombre de la obra</string>
+    <string name="obra_nueva_estado">Estado</string>
+    <string name="obra_nueva_plazo">Plazo de absolución (días)</string>
+    <string name="obra_nueva_plazo_ayuda">Días que tiene el Supervisor para responder una Consulta o Solicitud (de 1 a 60). No es la duración de la obra.</string>
+    <string name="obra_nueva_seccion_ubicacion">Ubicación de referencia</string>
+    <string name="obra_nueva_ubicacion_ayuda">Solo centra el mapa (campamento u oficina de obra). La geocerca de cada frente se define después con «Agregar frente».</string>
+    <string name="obra_nueva_seccion_responsables">Responsables</string>
+    <string name="obra_nueva_responsables_ayuda">Un Residente o Supervisor solo puede estar a cargo de una obra a la vez. Quien ya tiene una obra aparece al final y no se puede elegir. Puedes dejarlos sin asignar y asignarlos después.</string>
+    <string name="obra_nueva_administrador">Administrador contractual</string>
+    <string name="obra_nueva_administrador_tu">%1$s (tú)</string>
+    <string name="obra_nueva_sin_libres_residente">Todos los residentes ya están a cargo de una obra.</string>
+    <string name="obra_nueva_sin_libres_supervisor">Todos los supervisores ya están a cargo de una obra.</string>
+    <string name="obra_nueva_registrar">Registrar obra</string>
+    <string name="obra_nueva_registrando">Registrando…</string>
+    <string name="obra_nueva_ok">Obra %1$s registrada. Agrega sus frentes desde el menú ⋮ → «Agregar frente».</string>
+    <string name="obra_error_codigo">Ingresa el código de contrato</string>
+    <string name="obra_error_codigo_largo">Máximo 50 caracteres</string>
+    <string name="obra_error_codigo_formato">De 5 a 50 caracteres: letras, números y guiones (por ejemplo OBRA-2026-LAM-03)</string>
+    <string name="obra_error_nombre_largo">El nombre debe tener de 5 a 150 caracteres</string>
+    <string name="obra_error_nombre">Ingresa el nombre de la obra</string>
+    <string name="obra_error_plazo">El plazo de absolución va de 1 a 60 días</string>
+    <string name="obra_error_latitud">Latitud entre -90 y 90</string>
+    <string name="obra_error_longitud">Longitud entre -180 y 180</string>
+
+    <!-- Coordenadas -->
+    <string name="coordenada_latitud">Latitud</string>
+    <string name="coordenada_cambiar_signo">Cambiar signo (positivo o negativo)</string>
+    <string name="coordenada_longitud">Longitud</string>
+    <string name="coordenada_mi_ubicacion">Usar mi ubicación</string>
+    <string name="coordenada_buscando">Buscando ubicación…</string>
+    <string name="coordenada_sin_lectura">No se obtuvo la ubicación. Activa el GPS o escribe las coordenadas.</string>
+    <string name="permiso_ubicacion_formulario">Sin permiso de ubicación escribe las coordenadas a mano.</string>
+
+    <!-- Agregar frente -->
+    <string name="frente_menu">Agregar frente</string>
+    <string name="frente_titulo">Agregar frente de obra</string>
+    <string name="frente_nombre">Nombre del frente</string>
+    <string name="frente_radio">Radio de la geocerca</string>
+    <string name="frente_radio_ayuda">Entre 10 y 500 m. Referencia: 50 m.</string>
+    <string name="frente_ayuda">El centro es el punto del frente. Para registrar un asiento, la ubicación del usuario más la precisión del GPS debe caber dentro del radio (d + a ≤ r).</string>
+    <string name="frente_guardar">Agregar</string>
+    <string name="frente_ok">Frente agregado. Ya está disponible para registrar asientos.</string>
+    <string name="frente_error_nombre">Ingresa el nombre del frente</string>
+    <string name="frente_error_nombre_largo">El nombre debe tener de 3 a 100 caracteres</string>
+    <string name="frente_error_radio">Entre 10 y 500 m</string>
+
+    <!-- Responsables y obras anteriores -->
+    <string name="asignacion_sin_cambios">No cambiaste a ningún responsable. Elige un Residente o un Supervisor distinto al actual, o pulsa Cancelar.</string>
+    <string name="responsable_ocupado">%1$s ya está a cargo de %2$s. Primero asigna a otra persona en esa obra con «Asignar responsables».</string>
+    <string name="responsable_ocupado_en">Ocupado en %1$s</string>
+    <string name="obra_responsables_completo">Residente: %1$s · Supervisor: %2$s · Administrador: %3$s</string>
+    <string name="obra_administrador">Administrador: %1$s</string>
+    <string name="obra_anterior_chip">Obra anterior · solo lectura</string>
+    <string name="obra_anterior_banner">Estuviste a cargo de esta obra hasta el %1$s. Puedes consultar sus asientos, pero ya no registrar ni responder.</string>
+    <string name="obra_anterior_banner_sin_fecha">Estuviste a cargo de esta obra. Puedes consultar sus asientos, pero ya no registrar ni responder.</string>
+    <string name="asiento_obra_anterior">Solo lectura: ya no estás a cargo de esta obra.</string>
+</resources>

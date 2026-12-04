@@ -1,0 +1,687 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 4,
+    "identityHash": "13dfdac38a69cb8c9390d1090160b9f3",
+    "entities": [
+      {
+        "tableName": "obras",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `codigoContrato` TEXT, `nombre` TEXT, `latReferencia` REAL NOT NULL, `lonReferencia` REAL NOT NULL, `ultimoCorrelativo` INTEGER NOT NULL, `plazoAbsolucionDias` INTEGER NOT NULL, `estado` TEXT, `idResidente` INTEGER, `residenteNombre` TEXT, `idSupervisor` INTEGER, `supervisorNombre` TEXT, `totalAsientos` INTEGER NOT NULL, `registrados` INTEGER NOT NULL, `observados` INTEGER NOT NULL, `cerrados` INTEGER NOT NULL, `consultasSinAbsolver` INTEGER NOT NULL, `plazosVencidos` INTEGER NOT NULL, `incidenciasAbiertas` INTEGER NOT NULL, `frentesActivos` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "codigoContrato",
+            "columnName": "codigoContrato",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "nombre",
+            "columnName": "nombre",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "latReferencia",
+            "columnName": "latReferencia",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lonReferencia",
+            "columnName": "lonReferencia",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ultimoCorrelativo",
+            "columnName": "ultimoCorrelativo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "plazoAbsolucionDias",
+            "columnName": "plazoAbsolucionDias",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idResidente",
+            "columnName": "idResidente",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "residenteNombre",
+            "columnName": "residenteNombre",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idSupervisor",
+            "columnName": "idSupervisor",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "supervisorNombre",
+            "columnName": "supervisorNombre",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "totalAsientos",
+            "columnName": "totalAsientos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "registrados",
+            "columnName": "registrados",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "observados",
+            "columnName": "observados",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cerrados",
+            "columnName": "cerrados",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "consultasSinAbsolver",
+            "columnName": "consultasSinAbsolver",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "plazosVencidos",
+            "columnName": "plazosVencidos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "incidenciasAbiertas",
+            "columnName": "incidenciasAbiertas",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frentesActivos",
+            "columnName": "frentesActivos",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "frentes_obra",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `idObra` INTEGER NOT NULL, `nombreSector` TEXT, `latitud` REAL NOT NULL, `longitud` REAL NOT NULL, `radioMetros` REAL NOT NULL, `activo` INTEGER NOT NULL, PRIMARY KEY(`id`), FOREIGN KEY(`idObra`) REFERENCES `obras`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idObra",
+            "columnName": "idObra",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nombreSector",
+            "columnName": "nombreSector",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "latitud",
+            "columnName": "latitud",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "longitud",
+            "columnName": "longitud",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "radioMetros",
+            "columnName": "radioMetros",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activo",
+            "columnName": "activo",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_frentes_obra_idObra",
+            "unique": false,
+            "columnNames": [
+              "idObra"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_frentes_obra_idObra` ON `${TABLE_NAME}` (`idObra`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "obras",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "idObra"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "asientos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`localId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `uuidOperacion` TEXT, `idServidor` INTEGER, `idObra` INTEGER NOT NULL, `idFrente` INTEGER NOT NULL, `frenteNombre` TEXT, `numeroCorrelativo` INTEGER, `tipo` TEXT NOT NULL, `titulo` TEXT NOT NULL, `descripcion` TEXT NOT NULL, `idAsientoReferencia` INTEGER, `latRegistro` REAL, `lonRegistro` REAL, `precisionM` REAL, `esMock` INTEGER NOT NULL, `timestampUbicacion` INTEGER, `fechaCaptura` INTEGER NOT NULL, `fechaRegistro` INTEGER, `fechaLimiteAbsolucion` INTEGER, `estado` TEXT NOT NULL, `tipoCierre` TEXT, `fechaFormalizacion` INTEGER, `tokenVerificacion` TEXT, `hashContenido` TEXT, `idUsuario` INTEGER NOT NULL, `usuarioNombre` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "localId",
+            "columnName": "localId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uuidOperacion",
+            "columnName": "uuidOperacion",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idServidor",
+            "columnName": "idServidor",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idObra",
+            "columnName": "idObra",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idFrente",
+            "columnName": "idFrente",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "frenteNombre",
+            "columnName": "frenteNombre",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "numeroCorrelativo",
+            "columnName": "numeroCorrelativo",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tipo",
+            "columnName": "tipo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "titulo",
+            "columnName": "titulo",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descripcion",
+            "columnName": "descripcion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idAsientoReferencia",
+            "columnName": "idAsientoReferencia",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "latRegistro",
+            "columnName": "latRegistro",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "lonRegistro",
+            "columnName": "lonRegistro",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "precisionM",
+            "columnName": "precisionM",
+            "affinity": "REAL",
+            "notNull": false
+          },
+          {
+            "fieldPath": "esMock",
+            "columnName": "esMock",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestampUbicacion",
+            "columnName": "timestampUbicacion",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fechaCaptura",
+            "columnName": "fechaCaptura",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaRegistro",
+            "columnName": "fechaRegistro",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fechaLimiteAbsolucion",
+            "columnName": "fechaLimiteAbsolucion",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoCierre",
+            "columnName": "tipoCierre",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fechaFormalizacion",
+            "columnName": "fechaFormalizacion",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "tokenVerificacion",
+            "columnName": "tokenVerificacion",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "hashContenido",
+            "columnName": "hashContenido",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idUsuario",
+            "columnName": "idUsuario",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioNombre",
+            "columnName": "usuarioNombre",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "localId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_asientos_uuidOperacion",
+            "unique": true,
+            "columnNames": [
+              "uuidOperacion"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_asientos_uuidOperacion` ON `${TABLE_NAME}` (`uuidOperacion`)"
+          },
+          {
+            "name": "index_asientos_idServidor",
+            "unique": true,
+            "columnNames": [
+              "idServidor"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_asientos_idServidor` ON `${TABLE_NAME}` (`idServidor`)"
+          },
+          {
+            "name": "index_asientos_idObra",
+            "unique": false,
+            "columnNames": [
+              "idObra"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_asientos_idObra` ON `${TABLE_NAME}` (`idObra`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "incidencias",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`localId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `uuidOperacion` TEXT, `idServidor` INTEGER, `idAsientoServidor` INTEGER NOT NULL, `idObra` INTEGER NOT NULL, `tipoIncidencia` TEXT NOT NULL, `descripcion` TEXT NOT NULL, `impactoContractual` TEXT NOT NULL, `estado` TEXT, `fechaCaptura` INTEGER NOT NULL, `fechaRegistro` INTEGER, `idUsuario` INTEGER NOT NULL, `usuarioNombre` TEXT, `rutaFotoLocal` TEXT, `evidenciasJson` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "localId",
+            "columnName": "localId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uuidOperacion",
+            "columnName": "uuidOperacion",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idServidor",
+            "columnName": "idServidor",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idAsientoServidor",
+            "columnName": "idAsientoServidor",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idObra",
+            "columnName": "idObra",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoIncidencia",
+            "columnName": "tipoIncidencia",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "descripcion",
+            "columnName": "descripcion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "impactoContractual",
+            "columnName": "impactoContractual",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estado",
+            "columnName": "estado",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fechaCaptura",
+            "columnName": "fechaCaptura",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaRegistro",
+            "columnName": "fechaRegistro",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idUsuario",
+            "columnName": "idUsuario",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usuarioNombre",
+            "columnName": "usuarioNombre",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "rutaFotoLocal",
+            "columnName": "rutaFotoLocal",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "evidenciasJson",
+            "columnName": "evidenciasJson",
+            "affinity": "TEXT",
+            "notNull": false
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "localId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_incidencias_uuidOperacion",
+            "unique": true,
+            "columnNames": [
+              "uuidOperacion"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_incidencias_uuidOperacion` ON `${TABLE_NAME}` (`uuidOperacion`)"
+          },
+          {
+            "name": "index_incidencias_idServidor",
+            "unique": true,
+            "columnNames": [
+              "idServidor"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_incidencias_idServidor` ON `${TABLE_NAME}` (`idServidor`)"
+          },
+          {
+            "name": "index_incidencias_idAsientoServidor",
+            "unique": false,
+            "columnNames": [
+              "idAsientoServidor"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_incidencias_idAsientoServidor` ON `${TABLE_NAME}` (`idAsientoServidor`)"
+          }
+        ],
+        "foreignKeys": []
+      },
+      {
+        "tableName": "operaciones_pendientes",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `uuidOperacion` TEXT NOT NULL, `tipoOperacion` TEXT NOT NULL, `asientoLocalId` INTEGER, `incidenciaLocalId` INTEGER, `idObra` INTEGER NOT NULL, `estadoSync` TEXT NOT NULL, `intentos` INTEGER NOT NULL, `ultimoError` TEXT, `fechaCreacion` INTEGER NOT NULL, `fechaActualizacion` INTEGER NOT NULL, FOREIGN KEY(`asientoLocalId`) REFERENCES `asientos`(`localId`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`incidenciaLocalId`) REFERENCES `incidencias`(`localId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uuidOperacion",
+            "columnName": "uuidOperacion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tipoOperacion",
+            "columnName": "tipoOperacion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "asientoLocalId",
+            "columnName": "asientoLocalId",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "incidenciaLocalId",
+            "columnName": "incidenciaLocalId",
+            "affinity": "INTEGER",
+            "notNull": false
+          },
+          {
+            "fieldPath": "idObra",
+            "columnName": "idObra",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "estadoSync",
+            "columnName": "estadoSync",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "intentos",
+            "columnName": "intentos",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ultimoError",
+            "columnName": "ultimoError",
+            "affinity": "TEXT",
+            "notNull": false
+          },
+          {
+            "fieldPath": "fechaCreacion",
+            "columnName": "fechaCreacion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fechaActualizacion",
+            "columnName": "fechaActualizacion",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_operaciones_pendientes_uuidOperacion",
+            "unique": true,
+            "columnNames": [
+              "uuidOperacion"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_operaciones_pendientes_uuidOperacion` ON `${TABLE_NAME}` (`uuidOperacion`)"
+          },
+          {
+            "name": "index_operaciones_pendientes_asientoLocalId",
+            "unique": false,
+            "columnNames": [
+              "asientoLocalId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_operaciones_pendientes_asientoLocalId` ON `${TABLE_NAME}` (`asientoLocalId`)"
+          },
+          {
+            "name": "index_operaciones_pendientes_incidenciaLocalId",
+            "unique": true,
+            "columnNames": [
+              "incidenciaLocalId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_operaciones_pendientes_incidenciaLocalId` ON `${TABLE_NAME}` (`incidenciaLocalId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "asientos",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "asientoLocalId"
+            ],
+            "referencedColumns": [
+              "localId"
+            ]
+          },
+          {
+            "table": "incidencias",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "incidenciaLocalId"
+            ],
+            "referencedColumns": [
+              "localId"
+            ]
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '13dfdac38a69cb8c9390d1090160b9f3')"
+    ]
+  }
+}

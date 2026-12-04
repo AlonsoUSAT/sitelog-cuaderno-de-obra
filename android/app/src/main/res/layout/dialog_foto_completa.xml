@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foto de evidencia a pantalla completa, con zoom (ZoomImageView). Fondo negro en ambos temas. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <pe.edu.usat.sitelog.ui.common.ZoomImageView
+        android:id="@+id/ivFoto"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/incidencia_foto_desc" />
+
+    <ProgressBar
+        android:id="@+id/pbFoto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+    <TextView
+        android:id="@+id/tvError"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:padding="@dimen/espacio_l"
+        android:text="@string/foto_error"
+        android:textAppearance="@style/TextAppearance.SiteLog.CuerpoPrincipal"
+        android:textColor="@android:color/white"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/btnCerrar"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="@dimen/espacio_s"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/accion_cerrar"
+        android:src="@drawable/ic_close"
+        app:tint="@android:color/white"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
+
+    <TextView
+        android:id="@+id/tvAyuda"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="@dimen/espacio_xl"
+        android:background="#99000000"
+        android:paddingHorizontal="@dimen/espacio_m"
+        android:paddingVertical="@dimen/espacio_xs"
+        android:text="@string/foto_ayuda"
+        android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+        android:textColor="@android:color/white" />
+</FrameLayout>

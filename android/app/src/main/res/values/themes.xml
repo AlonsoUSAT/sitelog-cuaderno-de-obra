@@ -1,0 +1,339 @@
+<resources>
+    <!--
+        Tema base. Los colores cambian entre día y noche desde values/ y values-night/colors.xml.
+        Estilo visual: fondo gris cálido con degradado durazno, tarjetas blancas muy redondeadas sin borde,
+        botones y chips tipo píldora, títulos de peso ligero y números grandes finos.
+    -->
+    <style name="Base.Theme.SiteLogApp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryVariant">@color/secondary_dark</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSurface">@color/surface_white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorError">@color/plazo_vencido</item>
+        <item name="colorControlActivated">@color/primary</item>
+        <item name="android:colorBackground">@color/background_light</item>
+        <item name="android:windowBackground">@drawable/bg_ventana</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:statusBarColor">@color/status_bar</item>
+
+        <!-- Formas: campos 14 dp, tarjetas y diálogos 24 dp, hojas inferiores 28 dp -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.SiteLog.Pequena</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.SiteLog.Mediana</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.SiteLog.Grande</item>
+
+        <!-- Botones tipo píldora en toda la app -->
+        <item name="materialButtonStyle">@style/Widget.SiteLog.BotonBase</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.SiteLog.BotonContorno</item>
+        <item name="borderlessButtonStyle">@style/Widget.SiteLog.BotonTexto</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.SiteLog.BotonFlotante</item>
+        <item name="materialCardViewStyle">@style/Widget.SiteLog.Tarjeta</item>
+        <item name="snackbarStyle">@style/Widget.SiteLog.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.SiteLog.SnackbarTexto</item>
+        <item name="toolbarStyle">@style/Widget.SiteLog.Barra</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.SiteLog.Dialogo</item>
+
+        <!--
+            Tipografía: Inter en toda la interfaz. La fuente NO se pone como android:fontFamily del tema
+            (eso tiene prioridad sobre la de cada textAppearance y anularía los pesos). Se define el
+            textAppearance por defecto y cada estilo de la escala trae su propio peso.
+        -->
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Interfaz</item>
+        <item name="android:textAppearanceSmall">@style/TextAppearance.SiteLog.Interfaz</item>
+        <item name="android:textAppearanceMedium">@style/TextAppearance.SiteLog.CuerpoPrincipal</item>
+        <item name="android:textAppearanceLarge">@style/TextAppearance.SiteLog.Titulo</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.SiteLog.Interfaz</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.SiteLog.CuerpoPrincipal</item>
+        <item name="android:textAppearanceListItem">@style/TextAppearance.SiteLog.CuerpoPrincipal</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.SiteLog.Interfaz</item>
+        <item name="textAppearanceHeadline1">@style/TextAppearance.SiteLog.Display</item>
+        <item name="textAppearanceHeadline2">@style/TextAppearance.SiteLog.Display</item>
+        <item name="textAppearanceHeadline3">@style/TextAppearance.SiteLog.Display</item>
+        <item name="textAppearanceHeadline4">@style/TextAppearance.SiteLog.Display</item>
+        <item name="textAppearanceHeadline5">@style/TextAppearance.SiteLog.TituloPantalla</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.SiteLog.Titulo</item>
+        <item name="textAppearanceSubtitle1">@style/TextAppearance.SiteLog.CuerpoPrincipal</item>
+        <item name="textAppearanceSubtitle2">@style/TextAppearance.SiteLog.InterfazMedio</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.SiteLog.CuerpoPrincipal</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.SiteLog.Interfaz</item>
+        <item name="textAppearanceButton">@style/TextAppearance.SiteLog.Boton</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.SiteLog.Etiqueta</item>
+        <item name="textAppearanceOverline">@style/TextAppearance.SiteLog.Sobretitulo</item>
+        <item name="chipStyle">@style/Widget.SiteLog.ChipAccion</item>
+        <item name="bottomNavigationStyle">@style/Widget.SiteLog.BarraInferior</item>
+    </style>
+
+    <style name="Theme.SiteLogApp" parent="Base.Theme.SiteLogApp" />
+
+    <!-- ===================================================================== Formas -->
+    <style name="ShapeAppearance.SiteLog.Pequena" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerSize">@dimen/radio_campo</item>
+    </style>
+
+    <style name="ShapeAppearance.SiteLog.Mediana" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerSize">@dimen/radio_tarjeta</item>
+    </style>
+
+    <style name="ShapeAppearance.SiteLog.Grande" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.SiteLog.Pildora" parent="">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- ===================================================================== Texto
+        Sistema tipográfico SiteLog: una familia (Inter), 6 tamaños y 3 pesos.
+          32 Display        SemiBold  40 (1.25)  -0.02 em   estados vacíos y KPIs principales
+          24 TituloPantalla SemiBold  30 (1.25)  -0.015 em  títulos de pantalla, cifras de las tarjetas
+          20 Titulo         SemiBold  26 (1.3)   -0.01 em   títulos de tarjeta y de sección
+          16 Cuerpo         Regular   24 (1.5)    0         lectura y TODOS los campos de texto
+          14 Interfaz       Regular / Medium 20 (1.43)      botones, etiquetas, navegación
+          12 Etiqueta       Medium    16 (1.33)  +0.01 em   chips, fechas, textos auxiliares
+        Cifras tabulares (tnum) en todo lo que se compara en columna; cero con barra (zero) en códigos.
+    -->
+    <style name="TextAppearance.SiteLog.Display" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">32sp</item>
+        <item name="lineHeight">40sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.SiteLog.TituloPantalla" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">24sp</item>
+        <item name="lineHeight">30sp</item>
+        <item name="android:letterSpacing">-0.015</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Títulos de tarjeta y de sección -->
+    <style name="TextAppearance.SiteLog.Titulo" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textSize">20sp</item>
+        <item name="lineHeight">26sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Título de la barra superior: 20 (no 24) para que el código de obra quepa junto a las acciones -->
+    <style name="TextAppearance.SiteLog.BarraTitulo" parent="TextAppearance.SiteLog.Titulo" />
+
+    <!-- Lectura (16 / 1.5). Principal en negro; «Cuerpo» en gris secundario (5.1:1 sobre el fondo) -->
+    <style name="TextAppearance.SiteLog.CuerpoPrincipal" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">24sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.SiteLog.Cuerpo" parent="TextAppearance.SiteLog.CuerpoPrincipal">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Interfaz (14 / 1.43): etiquetas, valores cortos, navegación -->
+    <style name="TextAppearance.SiteLog.Interfaz" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">20sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.SiteLog.InterfazMedio" parent="TextAppearance.SiteLog.Interfaz">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+
+    <!-- Auxiliar (12 Medium / 1.33): fechas, chips, notas. Gris secundario: cumple 4.5:1 también a 12 sp -->
+    <style name="TextAppearance.SiteLog.Etiqueta" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="lineHeight">16sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Encabezado de sección en mayúsculas («OBRAS ASIGNADAS») -->
+    <style name="TextAppearance.SiteLog.Sobretitulo" parent="TextAppearance.SiteLog.Etiqueta">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Botones (14 Medium) -->
+    <style name="TextAppearance.SiteLog.Boton" parent="TextAppearance.MaterialComponents.Button">
+        <item name="fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- ===== Variantes numéricas: cifras tabulares para que las columnas de números queden alineadas -->
+    <!-- KPIs del panel (32) -->
+    <style name="TextAppearance.SiteLog.Numero" parent="TextAppearance.SiteLog.Display">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- Contadores de las tarjetas de obra (24) -->
+    <style name="TextAppearance.SiteLog.NumeroChico" parent="TextAppearance.SiteLog.TituloPantalla">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- Códigos de obra, N.º de asiento, tokens: tabulares y con cero con barra (0 ≠ O) -->
+    <style name="TextAppearance.SiteLog.Codigo" parent="TextAppearance.SiteLog.InterfazMedio">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+
+    <style name="TextAppearance.SiteLog.CodigoTitulo" parent="TextAppearance.SiteLog.Titulo">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+
+    <!-- Fechas, coordenadas y medidas en textos auxiliares -->
+    <style name="TextAppearance.SiteLog.EtiquetaNumerica" parent="TextAppearance.SiteLog.Etiqueta">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <style name="TextAppearance.SiteLog.InterfazNumerica" parent="TextAppearance.SiteLog.Interfaz">
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- ===================================================================== Botones -->
+    <style name="Widget.SiteLog.BotonBase" parent="Widget.MaterialComponents.Button">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.SiteLog.Pildora</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Boton</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.SiteLog.Boton" parent="Widget.SiteLog.BotonBase">
+        <item name="android:minHeight">@dimen/alto_boton</item>
+    </style>
+
+    <style name="Widget.SiteLog.BotonContorno" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.SiteLog.Pildora</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Boton</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="backgroundTint">@color/surface_white</item>
+    </style>
+
+    <style name="Widget.SiteLog.BotonTexto" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.SiteLog.Pildora</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Boton</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Botón flotante: relleno naranja de la referencia con texto oscuro (7:1) -->
+    <style name="Widget.SiteLog.BotonFlotante" parent="Widget.MaterialComponents.ExtendedFloatingActionButton.Icon">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.SiteLog.Pildora</item>
+        <item name="backgroundTint">@color/secondary</item>
+        <item name="android:textColor">@color/on_secondary</item>
+        <item name="iconTint">@color/on_secondary</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Boton</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="elevation">4dp</item>
+    </style>
+
+    <!-- ===================================================================== Chips -->
+    <!-- Chip informativo (no interactivo) para estados de obra y de asiento -->
+    <style name="Widget.SiteLog.ChipEstado" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Etiqueta</item>
+        <item name="chipBackgroundColor">@android:color/transparent</item>
+        <item name="chipMinHeight">28dp</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+    </style>
+
+    <!-- Filtros tipo píldora: blancos; al activarse, durazno con borde naranja -->
+    <style name="Widget.SiteLog.ChipFiltro" parent="Widget.MaterialComponents.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_filtro_fondo</item>
+        <item name="chipStrokeColor">@color/chip_filtro_borde</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="checkedIconTint">@color/primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.InterfazMedio</item>
+        <item name="chipIconTint">@color/text_secondary</item>
+        <item name="chipMinHeight">40dp</item>
+    </style>
+
+    <style name="Widget.SiteLog.ChipAccion" parent="Widget.MaterialComponents.Chip.Action">
+        <item name="chipBackgroundColor">@color/surface_white</item>
+        <item name="chipStrokeColor">@color/divider</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.InterfazMedio</item>
+        <item name="chipMinHeight">40dp</item>
+    </style>
+
+    <!-- ===================================================================== Superficies -->
+    <!-- Título de sección dentro de una pantalla de detalle -->
+    <style name="Widget.SiteLog.TituloSeccion" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Sobretitulo</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:layout_marginTop">@dimen/espacio_l</item>
+        <item name="android:layout_marginBottom">@dimen/espacio_s</item>
+    </style>
+
+    <!-- Tarjeta blanca muy redondeada, sin borde y con sombra suave (efecto vidrio sobre el degradado) -->
+    <style name="Widget.SiteLog.Tarjeta" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/radio_tarjeta</item>
+        <item name="cardElevation">1dp</item>
+        <item name="cardBackgroundColor">@color/surface_white</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.SiteLog.Barra" parent="Widget.MaterialComponents.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.SiteLog.BarraTitulo</item>
+        <item name="subtitleTextAppearance">@style/TextAppearance.SiteLog.Etiqueta</item>
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <!-- Barra inferior: etiquetas de 12 Medium -->
+    <style name="Widget.SiteLog.BarraInferior" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="itemTextAppearanceActive">@style/TextAppearance.SiteLog.Etiqueta</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.SiteLog.Etiqueta</item>
+    </style>
+
+    <!-- Mensajes del servidor completos (hasta 5 líneas) en lugar de cortarlos con «…». -->
+    <style name="Widget.SiteLog.SnackbarTexto" parent="Widget.MaterialComponents.Snackbar.TextView">
+        <item name="android:maxLines">5</item>
+    </style>
+
+    <style name="Widget.SiteLog.Snackbar" parent="Widget.MaterialComponents.Snackbar">
+        <item name="shapeAppearance">@style/ShapeAppearance.SiteLog.Pequena</item>
+    </style>
+
+    <style name="ThemeOverlay.SiteLog.Dialogo" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.SiteLog.Mediana</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.SiteLog.BotonDialogo</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.SiteLog.BotonDialogo</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.SiteLog.BotonDialogo</item>
+    </style>
+
+    <style name="Widget.SiteLog.BotonDialogo" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textAppearance">@style/TextAppearance.SiteLog.Boton</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.SiteLog.Pildora</item>
+    </style>
+</resources>

@@ -1,0 +1,22 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Configuración por desarrollador (URL del backend y API keys): ver local_env.properties.example
+/local_env.properties
+# Configuración del proyecto de Firebase del equipo (FCM)
+/app/google-services.json
+
+# Configuración local de herramientas
+/.claude/

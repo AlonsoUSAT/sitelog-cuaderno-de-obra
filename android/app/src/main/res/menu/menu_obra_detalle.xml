@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_mapa"
+        android:icon="@drawable/ic_map"
+        android:title="@string/mapa_titulo"
+        app:iconTint="@color/text_secondary"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_reporte"
+        android:icon="@drawable/ic_description"
+        android:title="@string/reporte_menu"
+        android:visible="false"
+        app:iconTint="@color/text_secondary"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_asignar"
+        android:icon="@drawable/ic_person"
+        android:title="@string/asignacion_menu"
+        android:visible="false"
+        app:iconTint="@color/text_secondary"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_cambiar_estado"
+        android:icon="@drawable/ic_edit"
+        android:title="@string/estado_obra_menu"
+        android:visible="false"
+        app:iconTint="@color/text_secondary"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_agregar_frente"
+        android:icon="@drawable/ic_place"
+        android:title="@string/frente_menu"
+        android:visible="false"
+        app:iconTint="@color/text_secondary"
+        app:showAsAction="never" />
+</menu>

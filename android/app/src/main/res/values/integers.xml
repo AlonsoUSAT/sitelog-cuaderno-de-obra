@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tarjetas de KPI por fila en el Panel: cada categoría tiene 3 y ocupa una sola fila. -->
+    <integer name="columnas_kpi">3</integer>
+</resources>

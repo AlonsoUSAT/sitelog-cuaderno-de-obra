@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono monocromo de la barra de estado para las notificaciones (casco de SiteLog) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2A10,10 0 0,0 2,12H22A10,10 0 0,0 12,2M12,4A8,8 0 0,1 19.9,10H14V5.1A8.1,8.1 0 0,0 12,4M10,5.1V10H4.1A8,8 0 0,1 10,4.1M2,14H22V16H2V14M4,17H20V18A1,1 0 0,1 19,19H5A1,1 0 0,1 4,18V17Z" />
+</vector>

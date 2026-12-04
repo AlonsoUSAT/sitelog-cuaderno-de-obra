@@ -1,0 +1,14 @@
+# Cada proyecto tiene su propio .gitignore (android/, api/, panel-web/). Aquí solo lo común.
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.claude/
+__pycache__/
+.pytest_cache/
+
+# Configuración local de Android Studio
+android/.idea/
+
+# Archivos temporales de Word/Excel (documento abierto)
+~$*

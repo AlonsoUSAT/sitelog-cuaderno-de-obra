@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Título de sección en «Pendientes» (p. ej. «Por absolver · 3»). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tvSeccion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/espacio_l"
+    android:paddingTop="@dimen/espacio_l"
+    android:paddingBottom="@dimen/espacio_xs"
+    android:textAppearance="@style/TextAppearance.SiteLog.Sobretitulo"
+    android:textColor="@color/text_secondary"
+    tools:text="Por absolver · 3" />

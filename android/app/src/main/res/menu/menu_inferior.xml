@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra inferior: los ids coinciden con los destinos del nav_graph (NavigationUI). -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/obrasFragment"
+        android:icon="@drawable/ic_obras"
+        android:title="@string/nav_obras" />
+    <item
+        android:id="@+id/pendientesFragment"
+        android:icon="@drawable/ic_pendientes"
+        android:title="@string/nav_pendientes" />
+    <!-- Solo Supervisor y Administrador: MainActivity lo oculta para el Residente -->
+    <item
+        android:id="@+id/panelSupervisionFragment"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/nav_panel"
+        android:visible="false" />
+    <item
+        android:id="@+id/perfilFragment"
+        android:icon="@drawable/ic_person"
+        android:title="@string/nav_perfil" />
+</menu>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la barra inferior, Pendientes y Perfil. -->
+<resources>
+    <!-- Barra inferior -->
+    <string name="nav_obras">Obras</string>
+    <string name="nav_pendientes">Pendientes</string>
+    <string name="nav_panel">Panel</string>
+    <string name="nav_perfil">Perfil</string>
+
+    <!-- Pendientes -->
+    <string name="pendientes_titulo">Pendientes</string>
+    <string name="pendientes_seccion_vencidos">Con plazo vencido</string>
+    <string name="pendientes_seccion_subsanar">Por subsanar</string>
+    <string name="pendientes_seccion_conformidad">Por dar conformidad</string>
+    <string name="pendientes_seccion_absolver">Por absolver</string>
+    <string name="pendientes_vacio_titulo">Todo al día</string>
+    <string name="pendientes_vacio_mensaje">No tienes asientos que requieran una acción tuya. Desliza hacia abajo para actualizar.</string>
+    <string name="pendientes_error_titulo">No se pudo actualizar</string>
+    <string name="pendientes_aviso_cache">Mostrando lo guardado en el dispositivo: %1$s</string>
+    <string name="pendientes_obra">%1$s · %2$s</string>
+
+    <!-- Perfil -->
+    <string name="perfil_titulo">Perfil</string>
+    <string name="perfil_colegiatura">Colegiatura: %1$s</string>
+    <string name="perfil_seccion_obras">Obras asignadas</string>
+    <string name="perfil_sin_obras">Aún no tienes obras asignadas.</string>
+    <string name="perfil_seccion_sync">Sincronización</string>
+    <string name="perfil_sync_pendientes">Operaciones por enviar</string>
+    <string name="perfil_sync_borradores">Borradores sin enviar</string>
+    <string name="perfil_sync_conexion">Conexión</string>
+    <string name="perfil_sync_en_linea">En línea</string>
+    <string name="perfil_sync_sin_conexion">Sin conexión</string>
+    <string name="perfil_sync_enviando">Enviando…</string>
+    <string name="perfil_sync_nunca">Aún no se ha sincronizado nada desde este dispositivo.</string>
+    <string name="perfil_sync_automatica">Los envíos se hacen solos al haber conexión (WorkManager).</string>
+    <string name="perfil_seccion_apariencia">Apariencia</string>
+    <string name="perfil_tema_claro">Claro</string>
+    <string name="perfil_tema_oscuro">Oscuro</string>
+    <string name="perfil_tema_sistema">Sistema</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_acerca_de">SiteLog v%1$s · Cuaderno de Obra Digital</string>
+    <!-- Bienvenida (primera apertura) -->
+    <string name="bienvenida_titulo">Bienvenida</string>
+    <string name="bienvenida_mensaje">Registra, valida y verifica cada asiento del Cuaderno de Obra desde el frente de trabajo, incluso sin conexión.</string>
+    <string name="bienvenida_comenzar">Comenzar</string>
+    <string name="bienvenida_logo_descripcion">Logo de SiteLog: un rascacielos en construcción con su grúa torre</string>
+</resources>

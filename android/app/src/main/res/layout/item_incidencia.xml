@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Incidencia técnica en el detalle del asiento (Módulo 4) -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.SiteLog.Tarjeta"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/espacio_s">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_m">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvTipo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.SiteLog.InterfazMedio"
+                android:textColor="@color/text_primary"
+                tools:text="Vicio oculto" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipEstado"
+                style="@style/Widget.SiteLog.ChipEstado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="Abierta" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Interfaz"
+            android:textColor="@color/text_primary"
+            tools:text="Se encontró una tubería no identificada en los planos." />
+
+        <TextView
+            android:id="@+id/tvImpacto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            tools:text="Impacto contractual: ampliación de plazo de 5 días" />
+
+        <ImageView
+            android:id="@+id/ivEvidencia"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:background="@color/divider"
+            android:contentDescription="@string/incidencia_foto_desc"
+            android:foreground="?attr/selectableItemBackground"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvHash"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:fontFamily="monospace"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            android:visibility="gone"
+            tools:text="SHA-256: 9bd2b6a4c2f8057e… (245 KB)"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvEnvio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="Pendiente de envío"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvPie"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            tools:text="05/11/2026 10:30 · Ing. Alonso Pérez" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDescartar"
+                style="@style/Widget.SiteLog.BotonTexto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/incidencia_descartar"
+                android:textAllCaps="false"
+                android:textColor="@color/plazo_vencido"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAvanzar"
+                style="@style/Widget.SiteLog.BotonContorno"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:visibility="gone"
+                tools:text="Pasar a «En atención»"
+                tools:visibility="visible" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel y Cerrar sesión pasaron a la barra inferior y a Perfil; arriba solo queda el QR. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_verificar_qr"
+        android:icon="@drawable/ic_qr_code"
+        android:title="@string/verificar_titulo"
+        app:iconTint="@color/text_secondary"
+        app:showAsAction="ifRoom" />
+</menu>

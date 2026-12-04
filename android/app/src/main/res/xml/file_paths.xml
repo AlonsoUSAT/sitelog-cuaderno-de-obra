@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rutas que el FileProvider puede compartir: solo la carpeta temporal de capturas de cámara. -->
+<paths>
+    <cache-path
+        name="camara"
+        path="camara/" />
+</paths>

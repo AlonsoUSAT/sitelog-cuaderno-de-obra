@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estado "Error" con acción Reintentar (Módulo 2). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/espacio_xxl">
+
+    <ImageView
+        android:id="@+id/ivIcono"
+        android:layout_width="@dimen/icono_estado"
+        android:layout_height="@dimen/icono_estado"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_error_outline"
+        app:tint="@color/text_secondary" />
+
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_l"
+        android:gravity="center"
+        android:text="@string/obras_error_titulo"
+        android:textAppearance="@style/TextAppearance.SiteLog.Titulo" />
+
+    <TextView
+        android:id="@+id/tvMensaje"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_s"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnReintentar"
+        style="@style/Widget.SiteLog.BotonContorno"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espacio_l"
+        android:text="@string/accion_reintentar"
+        android:textAllCaps="false" />
+</LinearLayout>

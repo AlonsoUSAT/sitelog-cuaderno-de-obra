@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El destino inicial se decide en MainActivity según exista o no una sesión activa. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Primera apertura de la app: logo animado y botón «Comenzar» (MainActivity decide si se muestra) -->
+    <fragment
+        android:id="@+id/bienvenidaFragment"
+        android:name="pe.edu.usat.sitelog.ui.bienvenida.BienvenidaFragment"
+        android:label="@string/bienvenida_titulo"
+        tools:layout="@layout/fragment_bienvenida">
+        <action
+            android:id="@+id/action_bienvenida_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@android:anim/fade_in"
+            app:exitAnim="@android:anim/fade_out"
+            app:popUpTo="@id/bienvenidaFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="pe.edu.usat.sitelog.ui.auth.LoginFragment"
+        android:label="@string/login_titulo"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_login_to_obras"
+            app:destination="@id/obrasFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/obrasFragment"
+        android:name="pe.edu.usat.sitelog.ui.obras.ObrasFragment"
+        android:label="@string/obras_titulo"
+        tools:layout="@layout/fragment_obras">
+        <action
+            android:id="@+id/action_obras_to_obraDetalle"
+            app:destination="@id/obraDetalleFragment" />
+        <!-- Administrador: «Agregar obra» -->
+        <action
+            android:id="@+id/action_obras_to_nuevaObra"
+            app:destination="@id/nuevaObraFragment" />
+    </fragment>
+
+    <!-- Administrador: registrar una obra con Residente, Supervisor y Administrador -->
+    <fragment
+        android:id="@+id/nuevaObraFragment"
+        android:name="pe.edu.usat.sitelog.ui.obranueva.NuevaObraFragment"
+        android:label="@string/obra_nueva_titulo"
+        tools:layout="@layout/fragment_nueva_obra">
+        <action
+            android:id="@+id/action_nuevaObra_to_obraDetalle"
+            app:destination="@id/obraDetalleFragment" />
+    </fragment>
+
+    <!-- Pestaña «Pendientes»: asientos de todas las obras que esperan una acción del usuario -->
+    <fragment
+        android:id="@+id/pendientesFragment"
+        android:name="pe.edu.usat.sitelog.ui.pendientes.PendientesFragment"
+        android:label="@string/pendientes_titulo"
+        tools:layout="@layout/fragment_pendientes">
+        <!-- Se abre la obra y encima el asiento: «Atrás» y los formularios vuelven a la obra -->
+        <action
+            android:id="@+id/action_pendientes_to_obraDetalle"
+            app:destination="@id/obraDetalleFragment" />
+    </fragment>
+
+    <!-- Pestaña «Perfil»: datos de la sesión, sincronización, apariencia y cierre de sesión -->
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="pe.edu.usat.sitelog.ui.perfil.PerfilFragment"
+        android:label="@string/perfil_titulo"
+        tools:layout="@layout/fragment_perfil">
+        <!-- Administrador: gestión de cuentas -->
+        <action
+            android:id="@+id/action_perfil_to_usuarios"
+            app:destination="@id/usuariosFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/usuariosFragment"
+        android:name="pe.edu.usat.sitelog.ui.usuarios.UsuariosFragment"
+        android:label="@string/usuarios_titulo"
+        tools:layout="@layout/fragment_usuarios">
+        <action
+            android:id="@+id/action_usuarios_to_nuevoUsuario"
+            app:destination="@id/nuevoUsuarioFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nuevoUsuarioFragment"
+        android:name="pe.edu.usat.sitelog.ui.usuarios.NuevoUsuarioFragment"
+        android:label="@string/usuario_nuevo_titulo"
+        tools:layout="@layout/fragment_nuevo_usuario" />
+
+    <fragment
+        android:id="@+id/obraDetalleFragment"
+        android:name="pe.edu.usat.sitelog.ui.obradetalle.ObraDetalleFragment"
+        android:label="{codigoObra}"
+        tools:layout="@layout/fragment_obra_detalle">
+        <argument
+            android:name="idObra"
+            app:argType="integer" />
+        <argument
+            android:name="codigoObra"
+            app:argType="string" />
+        <argument
+            android:name="mensajeInicial"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_obraDetalle_to_registroAsiento"
+            app:destination="@id/registroAsientoFragment" />
+        <action
+            android:id="@+id/action_obraDetalle_to_asientoDetalle"
+            app:destination="@id/asientoDetalleFragment" />
+        <action
+            android:id="@+id/action_obraDetalle_to_mapaObra"
+            app:destination="@id/mapaObraFragment" />
+        <action
+            android:id="@+id/action_obraDetalle_to_reporte"
+            app:destination="@id/fichaFragment" />
+    </fragment>
+
+    <!-- Mapa de la obra con geocercas, asientos por estado y proximidad (Módulo 7) -->
+    <fragment
+        android:id="@+id/mapaObraFragment"
+        android:name="pe.edu.usat.sitelog.ui.mapa.MapaObraFragment"
+        android:label="@string/mapa_titulo"
+        tools:layout="@layout/fragment_mapa_obra">
+        <argument
+            android:name="idObra"
+            app:argType="integer" />
+        <argument
+            android:name="codigoObra"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_mapaObra_to_asientoDetalle"
+            app:destination="@id/asientoDetalleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registroAsientoFragment"
+        android:name="pe.edu.usat.sitelog.ui.asiento.registro.RegistroAsientoFragment"
+        android:label="@string/registro_titulo"
+        tools:layout="@layout/fragment_registro_asiento">
+        <argument
+            android:name="idObra"
+            app:argType="integer" />
+        <!-- 0 = asiento nuevo; si no, borrador a editar -->
+        <argument
+            android:name="asientoLocalId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <!-- id de servidor del asiento OBSERVADO a subsanar; 0 = sin referencia fija -->
+        <argument
+            android:name="idReferencia"
+            android:defaultValue="0"
+            app:argType="integer" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/asientoDetalleFragment"
+        android:name="pe.edu.usat.sitelog.ui.asiento.detalle.AsientoDetalleFragment"
+        android:label="@string/detalle_titulo"
+        tools:layout="@layout/fragment_asiento_detalle">
+        <argument
+            android:name="asientoLocalId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_asientoDetalle_to_registroAsiento"
+            app:destination="@id/registroAsientoFragment" />
+        <action
+            android:id="@+id/action_asientoDetalle_to_registroIncidencia"
+            app:destination="@id/registroIncidenciaFragment" />
+        <action
+            android:id="@+id/action_asientoDetalle_to_ficha"
+            app:destination="@id/fichaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registroIncidenciaFragment"
+        android:name="pe.edu.usat.sitelog.ui.incidencia.RegistroIncidenciaFragment"
+        android:label="@string/incidencia_titulo"
+        tools:layout="@layout/fragment_registro_incidencia">
+        <argument
+            android:name="idAsientoServidor"
+            app:argType="integer" />
+        <argument
+            android:name="idObra"
+            app:argType="integer" />
+        <argument
+            android:name="numeroAsiento"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/fichaFragment"
+        android:name="pe.edu.usat.sitelog.ui.ficha.FichaFragment"
+        android:label="@string/ficha_titulo"
+        tools:layout="@layout/fragment_ficha">
+        <argument
+            android:name="idAsientoServidor"
+            android:defaultValue="0"
+            app:argType="integer" />
+        <argument
+            android:name="numeroAsiento"
+            android:defaultValue=""
+            app:argType="string" />
+        <!-- Reporte de la obra u otro documento HTML protegido con JWT -->
+        <argument
+            android:name="urlDocumento"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="tituloDocumento"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <!-- Verificación pública del QR: accesible con o sin sesión (Flujo 4) -->
+    <fragment
+        android:id="@+id/verificacionFragment"
+        android:name="pe.edu.usat.sitelog.ui.verificacion.VerificacionFragment"
+        android:label="@string/verificar_titulo"
+        tools:layout="@layout/fragment_verificacion" />
+
+    <action
+        android:id="@+id/action_global_verificacion"
+        app:destination="@id/verificacionFragment" />
+
+    <!-- Panel de KPIs contractuales: Supervisor y Administrador (Módulo 8) -->
+    <fragment
+        android:id="@+id/panelSupervisionFragment"
+        android:name="pe.edu.usat.sitelog.ui.supervision.PanelSupervisionFragment"
+        android:label="@string/panel_titulo"
+        tools:layout="@layout/fragment_panel_supervision" />
+
+    <action
+        android:id="@+id/action_global_panel"
+        app:destination="@id/panelSupervisionFragment" />
+
+    <!-- Cierre de sesión o JWT expirado: vuelve al Login limpiando toda la pila. -->
+    <action
+        android:id="@+id/action_global_login"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+</navigation>

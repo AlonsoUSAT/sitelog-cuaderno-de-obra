@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Paleta cálida de obra: naranja + ámbar sobre gris cálido y tarjetas blancas tipo vidrio.
+        Contraste WCAG 2.2 AA verificado:
+          · Texto e íconos naranjas usan «primary» (#A8461A): 5.9:1 sobre blanco y 5.3:1 sobre el fondo.
+          · Los rellenos naranja y ámbar de la referencia (#F28C5B, #F7C948) llevan texto oscuro encima (≥ 7:1).
+    -->
+    <color name="primary">#A8461A</color>          <!-- naranja tostado: texto, íconos, botones -->
+    <color name="primary_dark">#7F3412</color>
+    <color name="primary_light">#F28C5B</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="status_bar">#F4F2EF</color>
+
+    <color name="secondary">#F28C5B</color>         <!-- naranja de la referencia: rellenos y botón flotante -->
+    <color name="secondary_dark">#E0703C</color>
+    <color name="secondary_light">#FBC3A4</color>
+    <color name="on_secondary">#1C1B1A</color>
+
+    <color name="accent_amber">#F7C948</color>       <!-- ámbar de la referencia -->
+    <color name="crema_soft">#FDEBDD</color>         <!-- durazno suave: avisos y selección -->
+
+    <!-- Degradado del fondo: gris cálido arriba, durazno abajo -->
+    <color name="fondo_degradado_inicio">#F4F2EF</color>
+    <color name="fondo_degradado_fin">#FCE3D0</color>
+    <!-- Superficie translúcida («vidrio») de la barra inferior -->
+    <color name="superficie_vidrio">#F2FFFFFF</color>
+
+    <!-- Estados oficiales (sección 5.4): mismos tonos semánticos, oscurecidos para AA -->
+    <color name="estado_borrador">#616161</color>    <!-- Gris -->
+    <color name="estado_registrado">#1D63B8</color>  <!-- Azul -->
+    <color name="estado_observado">#B45309</color>   <!-- Ámbar -->
+    <color name="estado_cerrado">#2E7D32</color>     <!-- Verde -->
+    <color name="plazo_vencido">#C62828</color>      <!-- Rojo -->
+
+    <!-- Base -->
+    <color name="background_light">#F4F2EF</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="text_primary">#1C1B1A</color>
+    <color name="text_secondary">#6B6560</color>
+    <color name="divider">#E9E4DF</color>
+    <!-- Aviso de conexión con el servidor (activity_main): contraste AA en ambos temas -->
+    <color name="aviso_sin_conexion_fondo">#3B3634</color>
+    <color name="aviso_sin_conexion_texto">#FFFFFF</color>
+    <color name="aviso_conectado_fondo">#2E7D32</color>
+    <color name="aviso_conectado_texto">#FFFFFF</color>
+</resources>

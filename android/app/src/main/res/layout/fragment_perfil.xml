@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pestaña «Perfil»: datos de la sesión, obras, sincronización, apariencia y cierre de sesión. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:padding="@dimen/espacio_l">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Usuario -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.SiteLog.Tarjeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/espacio_l">
+
+                <TextView
+                    android:id="@+id/tvIniciales"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_avatar"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Titulo"
+                    android:textColor="@color/on_primary"
+                    tools:text="AP" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espacio_l"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvNombre"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Titulo"
+                        tools:text="Ing. Alonso Pérez (Residente)" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipRol"
+                        style="@style/Widget.SiteLog.ChipEstado"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:textColor="@color/primary"
+                        app:chipStrokeColor="@color/primary"
+                        tools:text="Residente de Obra" />
+
+                    <TextView
+                        android:id="@+id/tvCorreo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:drawablePadding="@dimen/espacio_xs"
+                        android:gravity="center_vertical"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                        app:drawableStartCompat="@drawable/ic_email"
+                        app:drawableTint="@color/text_secondary"
+                        tools:text="residente@sitelog.pe" />
+
+                    <TextView
+                        android:id="@+id/tvColegiatura"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:drawablePadding="@dimen/espacio_xs"
+                        android:gravity="center_vertical"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                        app:drawableStartCompat="@drawable/ic_verified"
+                        app:drawableTint="@color/text_secondary"
+                        tools:text="Colegiatura: CIP-245890" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Obras asignadas (caché de GET /obras) -->
+        <TextView
+            style="@style/Widget.SiteLog.TituloSeccion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_seccion_obras" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.SiteLog.Tarjeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/contenedorObras"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/espacio_l"
+                android:paddingVertical="@dimen/espacio_s" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Sincronización (Módulos 5 y 6): solo información, el envío es automático -->
+        <TextView
+            style="@style/Widget.SiteLog.TituloSeccion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_seccion_sync" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.SiteLog.Tarjeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/espacio_l">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/perfil_sync_conexion"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo" />
+
+                    <TextView
+                        android:id="@+id/tvConexion"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.SiteLog.InterfazMedio"
+                        tools:text="En línea" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_s"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/perfil_sync_pendientes"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo" />
+
+                    <TextView
+                        android:id="@+id/tvPendientesEnvio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.SiteLog.InterfazMedio"
+                        android:textColor="@color/text_primary"
+                        tools:text="0" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_s"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/perfil_sync_borradores"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo" />
+
+                    <TextView
+                        android:id="@+id/tvBorradores"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.SiteLog.InterfazMedio"
+                        android:textColor="@color/text_primary"
+                        tools:text="0" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="@dimen/espacio_m"
+                    android:background="@color/divider" />
+
+                <TextView
+                    android:id="@+id/tvUltimaSync"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/espacio_xs"
+                    android:gravity="center_vertical"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo"
+                    app:drawableStartCompat="@drawable/ic_sync"
+                    app:drawableTint="@color/text_secondary"
+                    tools:text="Última sincronización 12/11/2026 14:10 · 2 enviados, 0 rechazados" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_xs"
+                    android:text="@string/perfil_sync_automatica"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Apariencia -->
+        <TextView
+            style="@style/Widget.SiteLog.TituloSeccion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/perfil_seccion_apariencia" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/grupoTema"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTemaClaro"
+                style="@style/Widget.SiteLog.BotonContorno"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/perfil_tema_claro"
+                android:textAllCaps="false" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTemaOscuro"
+                style="@style/Widget.SiteLog.BotonContorno"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/perfil_tema_oscuro"
+                android:textAllCaps="false" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnTemaSistema"
+                style="@style/Widget.SiteLog.BotonContorno"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/perfil_tema_sistema"
+                android:textAllCaps="false" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- Administración (solo Administrador): cuentas de usuario -->
+        <TextView
+            android:id="@+id/tvSeccionAdministracion"
+            style="@style/Widget.SiteLog.TituloSeccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/usuarios_perfil_seccion"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUsuarios"
+            style="@style/Widget.SiteLog.BotonContorno"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/alto_boton"
+            android:text="@string/usuarios_perfil_boton"
+            android:visibility="gone"
+            app:icon="@drawable/ic_person"
+            app:iconGravity="textStart" />
+
+        <!-- Cerrar sesión (desasocia el token FCM: DELETE /auth/fcm-token) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCerrarSesion"
+            style="@style/Widget.SiteLog.BotonContorno"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/alto_boton"
+            android:layout_marginTop="@dimen/espacio_xl"
+            android:text="@string/perfil_cerrar_sesion"
+            android:textAllCaps="false"
+            android:textColor="@color/plazo_vencido"
+            app:cornerRadius="@dimen/radio_boton"
+            app:icon="@drawable/ic_logout"
+            app:iconGravity="textStart"
+            app:iconTint="@color/plazo_vencido"
+            app:strokeColor="@color/plazo_vencido" />
+
+        <TextView
+            android:id="@+id/tvAcercaDe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_l"
+            android:layout_marginBottom="@dimen/espacio_s"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            tools:text="SiteLog v1.0 · Cuaderno de Obra Digital" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

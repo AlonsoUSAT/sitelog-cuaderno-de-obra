@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de los chips de filtro: durazno cuando el filtro está activo, superficie en reposo. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/crema_soft" android:state_checked="true" />
+    <item android:color="@color/surface_white" />
+</selector>

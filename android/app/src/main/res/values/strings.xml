@@ -1,0 +1,447 @@
+<resources>
+    <!-- Identidad -->
+    <string name="app_name">SiteLog</string>
+    <string name="app_subtitle">Cuaderno de Obra Digital</string>
+
+    <!-- Acciones comunes -->
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="accion_reintentar">Reintentar</string>
+
+    <!-- Módulo 1: Login -->
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_subtitulo">Ingresa con tu cuenta asignada a la obra</string>
+    <string name="login_correo">Correo electrónico</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_ingresar">Ingresar</string>
+    <string name="login_verificando">Verificando…</string>
+    <string name="login_pie">Acceso restringido a Residentes, Supervisores y Administradores Contractuales autorizados.</string>
+    <string name="error_correo_vacio">Ingresa tu correo</string>
+    <string name="error_correo_invalido">El correo no tiene un formato válido</string>
+    <string name="error_password_vacio">Ingresa tu contraseña</string>
+
+    <!-- Sesión -->
+    <string name="toolbar_usuario_rol">%1$s · %2$s</string>
+    <string name="menu_cerrar_sesion">Cerrar sesión</string>
+    <string name="logout_titulo">Cerrar sesión</string>
+    <string name="logout_mensaje">Se eliminarán tus credenciales y los datos guardados en este dispositivo.</string>
+    <string name="logout_confirmar">Cerrar sesión</string>
+    <string name="sesion_expirada">Tu sesión expiró. Vuelve a iniciar sesión.</string>
+
+    <!-- Roles (sección 4) -->
+    <string name="rol_residente">Residente de Obra</string>
+    <string name="rol_supervisor">Supervisor / Inspector</string>
+    <string name="rol_administrador">Administrador Contractual</string>
+
+    <!-- Estados oficiales del asiento (sección 5.4) -->
+    <string name="estado_borrador">Borrador</string>
+    <string name="estado_registrado">Registrado</string>
+    <string name="estado_observado">Observado</string>
+    <string name="estado_cerrado">Cerrado</string>
+
+    <!-- Tipos de asiento -->
+    <string name="tipo_consulta">Consulta</string>
+    <string name="tipo_notificacion">Notificación</string>
+    <string name="tipo_solicitud_modificacion">Solicitud de modificación</string>
+    <string name="tipo_instruccion">Instrucción</string>
+
+    <!-- Módulo 2: Obras -->
+    <string name="obras_titulo">Mis obras</string>
+    <string name="obras_titulo_admin">Obras</string>
+    <string name="salir_descartar_titulo">¿Descartar lo escrito?</string>
+    <string name="salir_descartar_mensaje">Los datos de este formulario aún no se guardaron y se perderán.</string>
+    <string name="salir_descartar">Descartar</string>
+    <string name="salir_seguir_editando">Seguir editando</string>
+    <string name="salir_guardar_borrador">Guardar borrador</string>
+    <string name="salir_sin_enviar_titulo">¿Salir sin enviar?</string>
+    <string name="salir_descartar_mensaje_borrador">El asiento aún no se guardó. Puedes guardarlo como borrador en este dispositivo para terminarlo después.</string>
+    <string name="registro_confirmar_titulo">¿Enviar el asiento?</string>
+    <string name="registro_confirmar_mensaje">Quedará registrado en el Cuaderno de Obra con su número correlativo y ya no se podrá modificar. Sin conexión se envía solo al volver.</string>
+    <string name="registro_confirmar_enviar">Enviar</string>
+    <string name="registro_confirmar_revisar">Revisar</string>
+    <string name="registro_referencia_obligatoria">Asiento observado (obligatorio)</string>
+    <string name="obras_vacio_titulo">No tienes obras asignadas</string>
+    <string name="obras_sin_resultados">Ninguna obra coincide</string>
+    <string name="obras_sin_resultados_mensaje">Cambia o limpia los filtros para ver más obras.</string>
+    <string name="obras_vacio_mensaje">Desliza hacia abajo para actualizar o consulta con el Administrador Contractual.</string>
+    <string name="obras_error_titulo">No se pudieron cargar las obras</string>
+    <string name="obras_error_sin_cache">Sin conexión y sin datos guardados</string>
+    
+    <string name="obra_sin_asignar">Sin asignar</string>
+    <string name="obra_residente">Residente: %1$s</string>
+    <string name="obra_supervisor">Supervisor: %1$s</string>
+
+    <plurals name="obra_frentes">
+        <item quantity="one">%d frente</item>
+        <item quantity="other">%d frentes</item>
+    </plurals>
+    <plurals name="obra_consultas_sin_absolver">
+        <item quantity="one">%d consulta sin absolver</item>
+        <item quantity="other">%d consultas sin absolver</item>
+    </plurals>
+    <plurals name="obra_plazos_vencidos">
+        <item quantity="one">%d plazo vencido</item>
+        <item quantity="other">%d plazos vencidos</item>
+    </plurals>
+
+    <!-- Errores HTTP (sección 15) -->
+    <string name="error_sin_conexion">No hay conexión con el servidor. Revisa tu red e inténtalo de nuevo.</string>
+    <string name="error_timeout">El servidor tardó demasiado en responder. Inténtalo de nuevo.</string>
+    <string name="error_400">La solicitud no es válida.</string>
+    <string name="error_401">Correo o contraseña incorrectos, o la sesión expiró.</string>
+    <string name="error_403">No tienes permiso para realizar esta acción.</string>
+    <string name="error_404">El recurso solicitado no existe.</string>
+    <string name="error_409">La acción no está permitida en el estado actual.</string>
+    <string name="error_422">Los datos enviados no cumplen las validaciones.</string>
+    <string name="error_500">Error interno del servidor. Inténtalo más tarde.</string>
+    <string name="error_desconocido">Ocurrió un error inesperado.</string>
+
+    <!-- Acciones comunes (Paso 3) -->
+    <string name="accion_continuar">Continuar</string>
+    <string name="accion_ajustes">Ajustes</string>
+
+    <plurals name="logout_borradores">
+        <item quantity="one">Atención: tienes %d asiento sin registrar en el servidor (borrador o pendiente de envío). Se perderá al cerrar sesión.</item>
+        <item quantity="other">Atención: tienes %d asientos sin registrar en el servidor (borradores o pendientes de envío). Se perderán al cerrar sesión.</item>
+    </plurals>
+
+    <!-- Detalle de obra y lista de asientos (Módulo 2) -->
+    <string name="obra_resumen">%1$d registrados · %2$d observados · %3$d cerrados · Plazo de absolución: %4$s</string>
+    <plurals name="dias">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <string name="asiento_nuevo">Nuevo asiento</string>
+    <!-- El Supervisor solo registra Instrucciones: su botón y su formulario lo dicen así. -->
+    <string name="instruccion_nueva">Nueva instrucción</string>
+    <string name="registro_tipo_fijo">Como Supervisor, registras Instrucciones para el Residente.</string>
+    <string name="asiento_numero">N.º %1$d</string>
+    <string name="asiento_sin_numero">S/N</string>
+    <string name="asiento_sin_titulo">(Sin título)</string>
+    <string name="asiento_autor_yo">Yo</string>
+    <string name="asiento_meta">%1$s · %2$s</string>
+    <string name="indicador_plazo_vencido">Plazo vencido</string>
+    <string name="envio_pendiente">S/N — pendiente de envío</string>
+    <string name="envio_rechazado">Rechazado: revisar y reenviar</string>
+    <string name="envio_no_confirmado">Borrador sin enviar</string>
+
+    <string name="filtro_estado">Estado</string>
+    <string name="filtro_tipo">Tipo</string>
+    <string name="filtro_fechas">Fechas</string>
+    <string name="filtro_fechas_titulo">Rango de fechas</string>
+    <string name="filtro_rango">%1$s – %2$s</string>
+    <string name="filtro_limpiar">Limpiar</string>
+    <string name="filtro_todos">Todos</string>
+
+    <string name="asientos_vacio_titulo">Aún no hay asientos</string>
+    <string name="asientos_vacio_mensaje">Cuando se registren asientos en esta obra aparecerán aquí.</string>
+    <string name="asientos_vacio_mensaje_autor">Pulsa «Nuevo asiento» para redactar el primero.</string>
+    <string name="asientos_sin_resultados">Ningún asiento coincide</string>
+    <string name="asientos_sin_resultados_mensaje">Cambia o limpia los filtros para ver más asientos.</string>
+    <string name="asientos_error_titulo">No se pudieron cargar los asientos</string>
+    <string name="asientos_error_sin_cache">Sin conexión y sin asientos guardados</string>
+
+    <string name="banner_sin_conexion">Sin conexión: se muestran los datos guardados en el dispositivo.</string>
+    <string name="banner_sin_conexion_pendientes">Sin conexión · %1$s. Se enviarán al recuperar la red.</string>
+    <string name="banner_pendientes_reintento">%1$s. Reintento automático programado (WorkManager).</string>
+    <string name="banner_sincronizando">Sincronizando: %1$s…</string>
+
+    <!-- Última sincronización (Módulo 6) -->
+    <string name="sync_ultima_ok">Última sincronización %1$s · %2$s, %3$s</string>
+    <string name="sync_ultima_sin_conexion">Último intento %1$s: sin conexión</string>
+    <string name="sync_ultima_error_servidor">Último intento %1$s: error temporal del servidor</string>
+    <string name="sync_ultima_sesion">Último intento %1$s: sesión expirada, vuelve a iniciar sesión</string>
+    <plurals name="sync_enviados">
+        <item quantity="one">%d enviado</item>
+        <item quantity="other">%d enviados</item>
+    </plurals>
+    <plurals name="sync_rechazados">
+        <item quantity="one">%d rechazado</item>
+        <item quantity="other">%d rechazados</item>
+    </plurals>
+    <plurals name="sync_segundo_plano">
+        <item quantity="one">%d asiento pendiente se sincronizó en segundo plano.</item>
+        <item quantity="other">%d asientos pendientes se sincronizaron en segundo plano.</item>
+    </plurals>
+
+    <!-- Demostración de idempotencia (reto R1, solo debug) -->
+    <string name="detalle_probar_idempotencia">Probar idempotencia (reenviar mismo uuid)</string>
+    <string name="detalle_idempotencia_ok">HTTP %1$d: el servidor devolvió el mismo asiento N.º %2$s. Sin duplicados.</string>
+    <string name="detalle_idempotencia_duplicado">HTTP %1$d: el servidor devolvió otro asiento (N.º %2$s). ¡Revisar idempotencia!</string>
+    <plurals name="asientos_pendientes">
+        <item quantity="one">%d asiento pendiente de envío</item>
+        <item quantity="other">%d asientos pendientes de envío</item>
+    </plurals>
+
+    <!-- Estado de sincronización de la operación (no del asiento) -->
+    <string name="sync_pendiente">Pendiente de envío</string>
+    <string name="sync_sincronizado">Sincronizado</string>
+    <string name="sync_rechazado">Rechazado</string>
+
+    <!-- Registro de asiento (Módulo 3) -->
+    <string name="registro_titulo">Redactar asiento</string>
+    <string name="registro_seccion_datos">Datos del asiento</string>
+    <string name="registro_tipo">Tipo de asiento</string>
+    <string name="registro_frente">Frente de obra</string>
+    <string name="registro_frente_item">%1$s (r = %2$.0f m)</string>
+    <string name="registro_sin_frentes">No hay frentes guardados: actualiza la obra con conexión.</string>
+    <string name="registro_titulo_campo">Título</string>
+    <string name="registro_descripcion">Descripción</string>
+    <string name="registro_referencia">Asiento de referencia (opcional)</string>
+    <string name="registro_referencia_ayuda">Obligatorio si es una subsanación o corrección de otro asiento.</string>
+    <string name="registro_referencia_ninguna">Ninguno</string>
+    <string name="registro_referencia_item">%1$s — %2$s</string>
+    <string name="registro_ayuda_envio">«Guardar borrador» lo deja editable solo en este dispositivo. «Confirmar envío» lo bloquea y lo envía al servidor, que le asigna el número correlativo oficial; sin conexión queda como S/N — pendiente de envío.</string>
+    <string name="registro_guardar_borrador">Guardar borrador</string>
+    <string name="registro_confirmar">Confirmar envío</string>
+    <string name="registro_enviando">Enviando…</string>
+    <string name="registro_aviso_subsanacion">Subsanación: este asiento nuevo quedará vinculado al asiento observado. El asiento observado no se modifica.</string>
+    <string name="registro_aviso_rechazo">El servidor rechazó el envío: %1$s\nCorrige el borrador y vuelve a confirmarlo.</string>
+    <string name="registro_no_editable">Este asiento ya no es editable: está en la cola de envío o fue registrado.</string>
+    <string name="registro_error_tipo">Elige el tipo de asiento</string>
+    <string name="registro_error_frente">Elige el frente desde el que registras</string>
+    <string name="registro_error_titulo">Ingresa un título</string>
+    <string name="registro_error_titulo_largo">El título debe tener de 5 a 150 caracteres</string>
+    <string name="registro_error_descripcion">La descripción es obligatoria para enviar</string>
+    <string name="registro_error_descripcion_largo">La descripción debe tener de 10 a 2000 caracteres</string>
+    <string name="registro_error_geocerca">No puedes confirmar: la ubicación no cumple la geocerca del frente.</string>
+    <string name="registro_borrador_guardado">Borrador guardado en el dispositivo.</string>
+    <string name="registro_registrado">Asiento %1$s registrado en el servidor.</string>
+    <string name="registro_pendiente">Sin conexión: guardado como S/N — pendiente de envío. Se enviará automáticamente al recuperar la red.</string>
+
+    <!-- Geocerca (sección 8) -->
+    <string name="geocerca_titulo">Ubicación y geocerca</string>
+    <string name="geocerca_buscando">Obteniendo ubicación GPS…</string>
+    <string name="geocerca_sin_permiso">Se necesita el permiso de ubicación precisa para validar que estás en el frente.</string>
+    <string name="geocerca_conceder_permiso">Conceder permiso</string>
+    <string name="geocerca_gps_desactivado">La ubicación del dispositivo está desactivada.</string>
+    <string name="geocerca_activar_gps">Activar ubicación</string>
+    <string name="geocerca_elige_frente">Elige un frente para validar la geocerca.</string>
+    <string name="geocerca_valida">Dentro de la geocerca: puedes confirmar el envío</string>
+    <string name="geocerca_precision_insuficiente">Precisión GPS insuficiente, espera unos segundos</string>
+    <string name="geocerca_fuera">Fuera de la obra: estás fuera de la geocerca del frente</string>
+    <string name="geocerca_simulada">Ubicación simulada detectada: no se permite registrar</string>
+    <string name="geocerca_lectura_antigua">La lectura GPS tiene más de 60 s; esperando una nueva</string>
+    <string name="geocerca_formula_ok">d = %1$.1f m · a = %2$.1f m · r = %3$.1f m\nd + a = %4$.1f m ≤ %5$.1f m</string>
+    <string name="geocerca_formula_error">d = %1$.1f m · a = %2$.1f m · r = %3$.1f m\nd + a = %4$.1f m &gt; %5$.1f m</string>
+    <string name="permiso_ubicacion_titulo">Permiso de ubicación</string>
+    <string name="permiso_ubicacion_mensaje">SiteLog usa tu ubicación solo al redactar un asiento, para comprobar que estás dentro del frente de obra (regla d + a ≤ r).</string>
+    <string name="permiso_ubicacion_denegado">Sin permiso de ubicación puedes guardar borradores, pero no confirmar su envío.</string>
+
+    <!-- Detalle de asiento -->
+    <string name="detalle_titulo">Asiento</string>
+    <string name="detalle_sin_descripcion">(Sin descripción)</string>
+    <string name="detalle_seccion_registro">Datos del registro</string>
+    <string name="detalle_seccion_respuestas">Respuestas</string>
+    <string name="detalle_seccion_vinculados">Asientos vinculados</string>
+    <string name="detalle_seccion_historial">Historial de estados</string>
+    <string name="detalle_envio_borrador">Borrador (solo en este dispositivo)</string>
+    <string name="detalle_envio_borrador_ayuda">Aún no se ha enviado. Edítalo y pulsa «Confirmar envío» cuando estés en el frente.</string>
+    <string name="detalle_envio_pendiente">S/N — pendiente de envío</string>
+    <string name="detalle_envio_pendiente_ayuda">Está bloqueado en la cola. Se enviará al recuperar la conexión y recibirá su número correlativo.</string>
+    <string name="detalle_envio_rechazado">Rechazado por el servidor</string>
+    <string name="detalle_envio_rechazado_ayuda">Causa: %1$s\nEl borrador vuelve a ser editable.</string>
+    <string name="detalle_editar">Editar</string>
+    <string name="detalle_eliminar">Eliminar</string>
+    <string name="detalle_reintentar_envio">Reintentar envío</string>
+    <string name="detalle_eliminar_titulo">Eliminar borrador</string>
+    <string name="detalle_eliminar_mensaje">El borrador se borrará de este dispositivo. Esta acción no se puede deshacer.</string>
+    <string name="detalle_borrador_eliminado">Borrador eliminado.</string>
+    <string name="detalle_remoto_sin_conexion">Sin conexión: no se pudieron cargar las respuestas ni el historial.</string>
+    <string name="detalle_accion_confirmar">Asiento %1$s. El servidor validará la transición antes de aplicarla.</string>
+    <string name="detalle_accion_ok">%1$s aplicada. Nuevo estado: %2$s</string>
+    <string name="detalle_texto_obligatorio">Este campo es obligatorio</string>
+    <string name="detalle_texto_corto">Escribe al menos %1$d caracteres</string>
+    <string name="detalle_vinculado_encabezado">%1$s · %2$s</string>
+    <string name="detalle_transicion">%1$s → %2$s</string>
+
+    <string name="dato_frente">Frente</string>
+    <string name="dato_autor">Autor</string>
+    <string name="dato_fecha_captura">Fecha de captura (dispositivo)</string>
+    <string name="dato_fecha_registro">Fecha de registro (oficial)</string>
+    <string name="dato_fecha_limite">Límite de absolución</string>
+    <string name="dato_ubicacion">Ubicación de registro</string>
+    <string name="dato_ubicacion_valor">%1$s (± %2$.1f m)</string>
+    <string name="dato_referencia">Asiento de referencia</string>
+    <string name="dato_referencia_valor">ID %1$d</string>
+    <string name="dato_tipo_cierre">Tipo de cierre</string>
+    <string name="dato_fecha_formalizacion">Fecha de formalización</string>
+    <string name="dato_hash">Hash de contenido (SHA-256)</string>
+    <string name="dato_token">Token de verificación</string>
+
+    <string name="respuesta_absolucion">Absolución</string>
+    <string name="respuesta_observacion">Observación</string>
+    <string name="respuesta_conformidad">Conformidad</string>
+
+    <!-- Transiciones (sección 5.2) -->
+    <string name="accion_observar">Observar</string>
+    <string name="accion_observar_hint">Comentario de la observación</string>
+    <string name="accion_absolver">Absolver</string>
+    <string name="accion_absolver_hint">Respuesta formal</string>
+    <string name="accion_conformidad">Dar conformidad</string>
+    <string name="accion_conformidad_hint">Comentario (opcional)</string>
+    <string name="accion_subsanar">Registrar subsanación</string>
+    <string name="accion_reportar_incidencia">Reportar incidencia</string>
+    <string name="accion_cerrar">Cerrar</string>
+    <string name="estado_obra_historial_titulo">CAMBIOS ANTERIORES</string>
+    <string name="estado_obra_historial_cargando">Cargando…</string>
+    <string name="estado_obra_historial_vacio">Ninguno: la obra está «En ejecución» desde que se registró.</string>
+    <string name="estado_obra_historial_sin_conexion">No se pudo cargar el historial (sin conexión con el servidor).</string>
+    <!-- 1: fecha y hora · 2: estado anterior · 3: estado nuevo · 4: motivo · 5: quién lo registró -->
+    <string name="estado_obra_historial_item">%1$s · %2$s → %3$s\n«%4$s» · %5$s</string>
+    <!-- Residente: los asientos e incidencias funcionan sin conexión (cola local + WorkManager). -->
+    <string name="aviso_servidor_caido">Sin conexión con el servidor. Los asientos e incidencias que registres se guardan en el celular y se envían solos al volver. Toca para reintentar.</string>
+    <!-- Supervisor y Administrador: sus acciones necesitan al servidor; se ve lo último descargado. -->
+    <string name="aviso_servidor_caido_solo_lectura">Sin conexión con el servidor. Puedes consultar lo último descargado, pero los cambios no se guardan hasta que vuelva. Toca para reintentar.</string>
+    <!-- Supervisor: sus Instrucciones también funcionan sin conexión. -->
+    <string name="aviso_servidor_caido_supervisor">Sin conexión con el servidor. Las instrucciones que registres se guardan en el celular y se envían solas al volver. Toca para reintentar.</string>
+    <string name="detalle_espera_subsanacion">Esperando la subsanación del Residente: podrás absolver cuando la registre.</string>
+    <string name="incidencia_resolver_titulo">Marcar la incidencia como resuelta</string>
+    <string name="incidencia_resolver_confirmar">Marcar resuelta</string>
+    <string name="incidencia_impacto_evaluado">Impacto contractual</string>
+    <string name="incidencia_impacto_evaluado_ayuda">Por ejemplo: ampliación de plazo de 2 días, mayor costo, sin impacto. Vacío: queda como estaba.</string>
+    <string name="incidencia_impacto_por_evaluar">Por evaluar</string>
+    <string name="aviso_servidor_vuelve">Conexión con el servidor restablecida</string>
+    <string name="foto_ayuda">Pellizca o toca dos veces para acercar</string>
+    <string name="foto_error">No se pudo cargar la foto. Revisa tu conexión.</string>
+
+    <!-- Incidencias técnicas y evidencia (Módulo 4) -->
+    <string name="incidencia_titulo">Reportar incidencia</string>
+    <string name="incidencia_aviso">Incidencia técnica sobre el asiento %1$s. Quedará asociada al asiento, a la obra, a tu usuario y a la fecha.</string>
+    <string name="incidencia_tipo">Tipo de incidencia</string>
+    <string name="incidencia_descripcion">Descripción del problema</string>
+    <string name="incidencia_impacto">Impacto contractual</string>
+    <string name="incidencia_impacto_ayuda">Por ejemplo: ampliación de plazo, mayor costo. Si lo dejas vacío queda «Por evaluar».</string>
+    <string name="incidencia_impacto_valor">Impacto contractual: %1$s</string>
+    <string name="incidencia_evidencia">Evidencia fotográfica</string>
+    <string name="incidencia_evidencia_ayuda">La foto se reduce a 1600 px y se comprime antes del envío. El servidor calcula su huella SHA-256 al recibirla.</string>
+    <string name="incidencia_foto_desc">Foto de evidencia</string>
+    <string name="incidencia_foto_info">%1$d × %2$d · %3$s</string>
+    <string name="incidencia_camara">Cámara</string>
+    <string name="incidencia_galeria">Galería</string>
+    <string name="incidencia_quitar_foto">Quitar foto</string>
+    <string name="incidencia_registrar">Registrar incidencia</string>
+    <string name="incidencia_error_tipo">Elige el tipo de incidencia</string>
+    <string name="incidencia_error_descripcion">Describe la incidencia</string>
+    <string name="incidencia_error_descripcion_largo">La descripción debe tener de 10 a 1000 caracteres</string>
+    <string name="incidencia_error_foto">No se pudo procesar la imagen. Prueba con otra foto.</string>
+    <string name="incidencia_error_camara">No se pudo abrir la cámara.</string>
+    <string name="incidencia_permiso_camara">Sin permiso de cámara puedes elegir la foto desde la galería.</string>
+    <string name="incidencia_registrada">Incidencia registrada. El servidor guardó la evidencia con su SHA-256.</string>
+    <string name="incidencia_pendiente">Sin conexión: la incidencia y su foto quedaron guardadas y se enviarán al recuperar la red.</string>
+    <string name="incidencia_rechazada">El servidor rechazó la incidencia: %1$s</string>
+    <string name="incidencia_envio_rechazado">Rechazada: %1$s</string>
+    <string name="incidencia_hash">SHA-256: %1$s (%2$s)</string>
+    <string name="incidencia_pasar_a">Pasar a «%1$s»</string>
+    <string name="incidencia_estado_cambiado">Incidencia actualizada a «%1$s».</string>
+    <string name="incidencia_descartar">Descartar</string>
+    <string name="incidencia_tipo_retraso">Retraso de proveedor</string>
+    <string name="incidencia_tipo_vicio">Vicio oculto</string>
+    <string name="incidencia_tipo_clima">Clima adverso</string>
+    <string name="incidencia_tipo_terceros">Interferencia de terceros</string>
+    <string name="incidencia_tipo_otro">Otro</string>
+    <string name="incidencia_estado_abierta">Abierta</string>
+    <string name="incidencia_estado_en_atencion">En atención</string>
+    <string name="incidencia_estado_resuelta">Resuelta</string>
+    <string name="detalle_seccion_incidencias">Incidencias técnicas</string>
+
+    <!-- Ficha imprimible (sección 9.2) -->
+    <string name="detalle_ver_ficha">Ver ficha imprimible con QR</string>
+    <string name="ficha_titulo">Ficha del asiento</string>
+    <string name="ficha_imprimir">Imprimir / Guardar PDF</string>
+    <string name="ficha_nombre_documento">SiteLog — Ficha asiento %1$s</string>
+    <string name="ficha_error_http">No se pudo cargar la ficha (HTTP %1$d).</string>
+
+    <!-- Verificación del QR (sección 9.3 / Flujo 4) -->
+    <string name="login_verificar_qr">Verificar ficha impresa (QR)</string>
+    <string name="verificar_titulo">Verificar ficha</string>
+    <string name="verificar_explicacion">Escanea el código QR de una ficha impresa. El servidor recalcula el hash y el sello del asiento cerrado y comprueba que no haya sido alterado.</string>
+    <string name="verificar_escanear">Escanear QR</string>
+    <string name="verificar_prompt_camara">Apunta al código QR de la ficha</string>
+    <string name="verificar_token">Token o URL de verificación</string>
+    <string name="verificar_token_ayuda">También puedes escribir el token impreso debajo del QR.</string>
+    <string name="verificar_boton">Verificar</string>
+    <string name="verificar_error_token">No es un token ni una URL de verificación de SiteLog.</string>
+    <string name="verificar_valido">Documento VÁLIDO</string>
+    <string name="verificar_alterado">Documento ALTERADO</string>
+    <string name="verificar_no_encontrado">Token NO ENCONTRADO</string>
+    <string name="verificar_no_encontrado_mensaje">No existe un asiento cerrado con este token de verificación.</string>
+    <string name="verificar_no_disponible">No se pudo verificar</string>
+    <string name="verificar_version_sellada">Versión sellada (compárala con el papel)</string>
+    <string name="verificar_dato_obra">Obra</string>
+    <string name="verificar_dato_asiento">Asiento</string>
+    <string name="verificar_dato_hash_guardado">Hash sellado al cierre</string>
+    <string name="verificar_dato_hash_recalculado">Hash recalculado ahora</string>
+    <string name="verificar_dato_hash_coincide">¿Coincide el hash?</string>
+    <string name="verificar_dato_sello_coincide">¿Coincide el sello HMAC?</string>
+    <string name="verificar_dato_token">Token</string>
+    <string name="verificar_dato_verificado_en">Verificado el</string>
+    <string name="verificar_dato_respuesta">Respuesta</string>
+    <string name="verificar_si">Sí</string>
+    <string name="verificar_no">No</string>
+
+    <!-- Mapa de obra y geocercas (Módulo 7) -->
+    <string name="mapa_titulo">Mapa de la obra</string>
+    <string name="mapa_capa_frentes">Frentes</string>
+    <string name="mapa_solo_vencidos">Solo plazo vencido</string>
+    <string name="mapa_como_llegar">Cómo llegar</string>
+    <string name="mapa_sin_app_mapas">No hay una app de mapas ni navegador para abrir las indicaciones.</string>
+    <string name="mapa_sin_api_key">Mapa no disponible: falta MAPS_API_KEY en local_env.properties. Puedes ver los frentes por distancia y usar «Cómo llegar».</string>
+    <string name="mapa_snippet_frente">Geocerca: radio %1$.0f m · toca para ver tu distancia</string>
+    <string name="mapa_titulo_asiento">%1$s · %2$s</string>
+    <string name="mapa_snippet_asiento">%1$s · %2$s · toca para abrir</string>
+    <string name="mapa_distancia_frente">A %1$s del centro. %2$s</string>
+    <string name="mapa_frente_detalle">A %1$s · radio %2$s · %3$s</string>
+    <string name="mapa_frente_sin_ubicacion">Radio %1$s · esperando tu ubicación</string>
+
+    <!-- Panel por rol (Módulo 8): Supervisor 3 categorías y Administrador 2, de 3 indicadores cada una -->
+    <string name="panel_titulo">Panel de supervisión</string>
+    <string name="panel_consultas_sin_absolver">Consultas sin absolver</string>
+    <string name="panel_plazos_vencidos">Plazos vencidos</string>
+    <string name="panel_plazos_por_vencer">Por vencer en 48 h</string>
+    <string name="panel_incidencias_abiertas">Incidencias abiertas</string>
+    <!-- Corto a propósito: «observaciones» no entra en una línea de la tarjeta y se partía. -->
+    <string name="panel_obras_con_observaciones">Obras observadas</string>
+    <string name="panel_seccion_accion">Requiere tu acción</string>
+    <string name="panel_seccion_avance">Avance de la obra</string>
+    <string name="panel_seccion_asientos_obra">Asientos de tu obra</string>
+    <string name="panel_cerrados_mes">Cerrados este mes</string>
+    <string name="panel_actividad_semana">Actividad de la semana</string>
+    <string name="panel_seccion_obras_equipo">Obras y equipo</string>
+    <string name="panel_seccion_cumplimiento">Cumplimiento</string>
+    <string name="panel_obras_activas">Obras activas</string>
+    <string name="panel_residentes_libres">Residentes libres</string>
+    <string name="panel_supervisores_libres">Supervisores libres</string>
+    <string name="panel_copia_antigua">Mostrando datos del %1$s. %2$s</string>
+    <string name="panel_error_titulo">No se pudieron cargar los indicadores</string>
+
+    <!-- Notificaciones FCM (Módulo 8 / reto R4) -->
+    <string name="notif_canal_nombre">Asientos y plazos</string>
+    <string name="notif_canal_descripcion">Nuevas consultas e instrucciones, observaciones, cierres, plazos de absolución e incidencias críticas.</string>
+    <string name="notif_titulo_generico">SiteLog</string>
+    <string name="notif_nueva_consulta">Nueva consulta registrada</string>
+    <string name="notif_nueva_instruccion">Nueva instrucción del Supervisor</string>
+    <string name="notif_asiento_observado">Asiento observado</string>
+    <string name="notif_asiento_cerrado">Asiento cerrado y sellado</string>
+    <string name="notif_plazo_por_vencer">Plazo de absolución por vencer</string>
+    <string name="notif_plazo_vencido">Plazo de absolución vencido</string>
+    <string name="notif_incidencia_critica">Incidencia crítica reportada</string>
+    <string name="notif_asiento_no_disponible">No se pudo abrir el asiento de la notificación. Revisa tu conexión.</string>
+    <string name="notif_permiso_denegado">Sin permiso de notificaciones no recibirás alertas de consultas ni de plazos.</string>
+
+    <!-- Asignación de responsables (Módulo 2, Administrador) -->
+    <string name="asignacion_menu">Asignar responsables</string>
+    <string name="asignacion_titulo">Asignar responsables de la obra</string>
+    <string name="asignacion_residente">Residente de obra</string>
+    <string name="asignacion_supervisor">Supervisor / Inspector</string>
+    <string name="asignacion_guardar">Guardar</string>
+    <string name="asignacion_ayuda">Un Residente o Supervisor solo puede estar a cargo de una obra a la vez. Quien sale de la obra la sigue viendo en solo lectura.</string>
+    <string name="asignacion_elige">Elige al menos un responsable.</string>
+    <string name="asignacion_sin_usuarios">No hay residentes o supervisores activos para asignar.</string>
+    <string name="asignacion_ok">Responsables de la obra actualizados</string>
+    <string name="obra_responsables">Residente: %1$s · Supervisor: %2$s</string>
+    <!-- Reporte de la obra (Administrador «emite reportes»; también Supervisor) -->
+    <string name="reporte_menu">Reporte de la obra</string>
+    <string name="reporte_titulo">Reporte %1$s</string>
+    <string name="mapa_campamento">Campamento (punto de referencia de la obra)</string>
+    <string name="mapa_snippet_campamento">Toca aquí para ver «Cómo llegar»</string>
+</resources>

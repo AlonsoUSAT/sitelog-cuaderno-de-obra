@@ -1,0 +1,2844 @@
+{
+  "info": {
+    "name": "SiteLog — Pruebas por rol",
+    "_postman_id": "6f1c2a8e-5b7d-4c1e-9a3f-2b8d4e6a1c90",
+    "description": "Colección de pruebas de la API SiteLog organizada por rol.\n\n**Cómo usarla**\n1. Levanta el backend (`python app.py`). Si usas otra URL, cambia la variable `base_url`.\n2. Ejecuta el login del rol en «1. Iniciar sesión»: el token se guarda solo.\n3. Recorre las carpetas en orden: cada petición guarda los ids que usa la siguiente (obra, frente, consulta, notificación, instrucción, asiento cerrado, incidencia).\n4. Revisa la pestaña «Test Results» y la consola de Postman (View → Show Postman Console).\n\nLas credenciales son las de los datos de demostración (`flask --app app.py seed-db`). Las peticiones que cambian estado (observar, absolver, conformidad, incidencias) modifican la base de datos; para empezar de cero usa `flask --app app.py reset-db`.\n\n**Formato de respuesta**: toda respuesta JSON es `{data, message, status}` (los errores agregan `codigo`). Cada petición lo comprueba en «Formato único».",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token_supervisora}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Formato único de la API: toda respuesta JSON trae data, message y status (y codigo si es error).",
+          "var tipo = pm.response.headers.get(\"Content-Type\") || \"\";",
+          "if (tipo.indexOf(\"application/json\") === 0) {",
+          "    var cuerpo = pm.response.json();",
+          "    pm.test(\"Formato único {data, message, status}\", function () {",
+          "        pm.expect(cuerpo).to.have.property(\"status\");",
+          "        pm.expect(cuerpo).to.have.property(\"message\");",
+          "        pm.expect(cuerpo).to.have.property(\"data\");",
+          "        var claves = Object.keys(cuerpo).sort().join(\",\");",
+          "        pm.expect(claves).to.be.oneOf([\"data,message,status\", \"codigo,data,message,status\"]);",
+          "        if (!cuerpo.status) pm.expect(cuerpo.codigo).to.be.a(\"string\");",
+          "    });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Iniciar sesión",
+      "description": "Ejecuta primero el login del rol que vas a probar. El token JWT se guarda solo.",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "Entrar como Supervisora",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Inicia sesión como supervisora y guarda el token en {{token_supervisora}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"supervisor@sitelog.pe\",\n  \"password\": \"supervisor123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var d = pm.response.json().data || {};",
+                  "if (d.token) {",
+                  "    pm.collectionVariables.set(\"token_supervisora\", d.token);",
+                  "    console.log(\"Sesión iniciada como \" + d.usuario.nombre + \" (\" + d.usuario.rol + \")\");",
+                  "}",
+                  "pm.test(\"Se recibió el token JWT\", function () { pm.expect(d.token).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Entrar como Residente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Inicia sesión como residente y guarda el token en {{token_residente}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"residente@sitelog.pe\",\n  \"password\": \"residente123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var d = pm.response.json().data || {};",
+                  "if (d.token) {",
+                  "    pm.collectionVariables.set(\"token_residente\", d.token);",
+                  "    console.log(\"Sesión iniciada como \" + d.usuario.nombre + \" (\" + d.usuario.rol + \")\");",
+                  "}",
+                  "pm.test(\"Se recibió el token JWT\", function () { pm.expect(d.token).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Entrar como Administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Inicia sesión como administrador y guarda el token en {{token_admin}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"admin@sitelog.pe\",\n  \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var d = pm.response.json().data || {};",
+                  "if (d.token) {",
+                  "    pm.collectionVariables.set(\"token_admin\", d.token);",
+                  "    console.log(\"Sesión iniciada como \" + d.usuario.nombre + \" (\" + d.usuario.rol + \")\");",
+                  "}",
+                  "pm.test(\"Se recibió el token JWT\", function () { pm.expect(d.token).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Entrar con contraseña incorrecta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Debe responder 401: credenciales inválidas.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"supervisor@sitelog.pe\",\n  \"password\": \"incorrecta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (401)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Supervisora",
+      "description": "Ejecuta antes «Entrar como Supervisora». Recorre las carpetas en orden: cada petición guarda los ids que usa la siguiente.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token_supervisora}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Mis obras",
+          "item": [
+            {
+              "name": "Ver mis obras",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras"
+                  ]
+                },
+                "description": "Lista las obras asignadas y guarda la primera en {{id_obra}}."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});",
+                      "",
+                      "var obras = pm.response.json().data || [];",
+                      "pm.test(\"Hay al menos una obra asignada\", function () { pm.expect(obras.length).to.be.above(0); });",
+                      "// Solo la obra que el usuario tiene a su cargo hoy (las obras anteriores son de solo lectura).",
+                      "var vigentes = obras.filter(function (o) { return o.asignacion_vigente !== false; });",
+                      "var obra = vigentes[0] || obras[0];",
+                      "if (obras.length) {",
+                      "    pm.collectionVariables.set(\"id_obra\", obra.id);",
+                      "    console.log(\"Obra seleccionada: \" + obra.codigo_contrato + \" (id \" + obra.id + \")\");",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver una obra",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras/{{id_obra}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras",
+                    "{{id_obra}}"
+                  ]
+                },
+                "description": "Detalle de la obra con su resumen de asientos por estado."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver frentes de la obra",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras/{{id_obra}}/frentes",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras",
+                    "{{id_obra}}",
+                    "frentes"
+                  ]
+                },
+                "description": "Frentes con su geocerca (centro y radio). Guarda el primero para registrar asientos."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});",
+                      "",
+                      "var frentes = pm.response.json().data || [];",
+                      "if (frentes.length) {",
+                      "    // Se usa el centro del frente: así la ubicación cumple d + a <= r.",
+                      "    pm.collectionVariables.set(\"id_frente\", frentes[0].id);",
+                      "    pm.collectionVariables.set(\"lat_frente\", frentes[0].latitud);",
+                      "    pm.collectionVariables.set(\"lon_frente\", frentes[0].longitud);",
+                      "    console.log(\"Frente seleccionado: \" + frentes[0].nombre_sector);",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Asientos",
+          "item": [
+            {
+              "name": "Ver asientos de la obra",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras/{{id_obra}}/asientos",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras",
+                    "{{id_obra}}",
+                    "asientos"
+                  ]
+                },
+                "description": "Lista cronológica. Guarda una consulta, una notificación, una instrucción y un asiento cerrado para las siguientes pruebas."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});",
+                      "",
+                      "var lista = pm.response.json().data || [];",
+                      "function primero(cond) { for (var i = 0; i < lista.length; i++) { if (cond(lista[i])) return lista[i]; } return null; }",
+                      "var consulta = primero(function (a) { return a.estado === \"REGISTRADO\" && (a.tipo === \"Consulta\" || a.tipo === \"Solicitud de modificación\"); });",
+                      "var notificacion = primero(function (a) { return a.estado === \"REGISTRADO\" && a.tipo === \"Notificación\"; });",
+                      "var instruccion = primero(function (a) { return a.estado === \"REGISTRADO\" && a.tipo === \"Instrucción\"; });",
+                      "var cerrado = primero(function (a) { return a.estado === \"CERRADO\" && a.token_verificacion; });",
+                      "if (consulta) pm.collectionVariables.set(\"id_consulta\", consulta.id);",
+                      "if (notificacion) pm.collectionVariables.set(\"id_notificacion\", notificacion.id);",
+                      "if (instruccion) pm.collectionVariables.set(\"id_instruccion\", instruccion.id);",
+                      "if (cerrado) {",
+                      "    pm.collectionVariables.set(\"id_asiento_cerrado\", cerrado.id);",
+                      "    pm.collectionVariables.set(\"token_verificacion\", cerrado.token_verificacion);",
+                      "}",
+                      "console.log(\"Consulta: \" + (consulta && consulta.id) + \" | Notificación: \" + (notificacion && notificacion.id)",
+                      "    + \" | Instrucción: \" + (instruccion && instruccion.id) + \" | Cerrado: \" + (cerrado && cerrado.id));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver solo consultas registradas",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras/{{id_obra}}/asientos?tipo=Consulta&estado=REGISTRADO",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras",
+                    "{{id_obra}}",
+                    "asientos"
+                  ],
+                  "query": [
+                    {
+                      "key": "tipo",
+                      "value": "Consulta",
+                      "description": "Consulta, Notificación, Instrucción o Solicitud de modificación"
+                    },
+                    {
+                      "key": "estado",
+                      "value": "REGISTRADO",
+                      "description": "REGISTRADO, OBSERVADO o CERRADO"
+                    }
+                  ]
+                },
+                "description": "Filtro por tipo y estado."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver asientos con plazo vencido",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras/{{id_obra}}/asientos?plazo_vencido=true",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras",
+                    "{{id_obra}}",
+                    "asientos"
+                  ],
+                  "query": [
+                    {
+                      "key": "plazo_vencido",
+                      "value": "true",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "«Plazo vencido» es un indicador calculado, no un estado."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver asientos por fechas",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras/{{id_obra}}/asientos?fecha_inicio=2026-10-01&fecha_fin=2026-12-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras",
+                    "{{id_obra}}",
+                    "asientos"
+                  ],
+                  "query": [
+                    {
+                      "key": "fecha_inicio",
+                      "value": "2026-10-01",
+                      "description": ""
+                    },
+                    {
+                      "key": "fecha_fin",
+                      "value": "2026-12-31",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Rango de fechas en formato AAAA-MM-DD."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver una consulta",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/asientos/{{id_consulta}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "asientos",
+                    "{{id_consulta}}"
+                  ]
+                },
+                "description": "Detalle con respuestas, incidencias, evidencias y asientos vinculados."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver historial de la consulta",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/asientos/{{id_consulta}}/historial",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "asientos",
+                    "{{id_consulta}}",
+                    "historial"
+                  ]
+                },
+                "description": "Cambios de estado con usuario, fecha y comentario."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Escribir una instrucción",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/asientos",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "asientos"
+                  ]
+                },
+                "description": "La supervisora registra una Instrucción desde el centro del frente (cumple d + a <= r). El servidor asigna el número correlativo. Ejecuta antes «Ver frentes de la obra».",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"uuid_operacion\": \"{{uuid_instruccion}}\",\n  \"id_obra\": {{id_obra}},\n  \"id_frente\": {{id_frente}},\n  \"tipo\": \"Instrucción\",\n  \"titulo\": \"Instrucción de prueba desde Postman\",\n  \"descripcion\": \"Retirar el material excedente del frente antes de las 17:00 h.\",\n  \"id_asiento_referencia\": null,\n  \"lat_registro\": {{lat_frente}},\n  \"lon_registro\": {{lon_frente}},\n  \"precision_m\": 5,\n  \"fecha_captura\": \"{{fecha_ahora}}\",\n  \"timestamp_ubicacion\": \"{{fecha_ahora}}\",\n  \"es_mock\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.collectionVariables.set(\"uuid_instruccion\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                      "",
+                      "// Sin obra y frente el cuerpo no sería un JSON válido: se avisa qué petición falta ejecutar.",
+                      "[\"id_obra\", \"id_frente\", \"lat_frente\", \"lon_frente\"].forEach(function (v) {",
+                      "    if (!pm.collectionVariables.get(v)) {",
+                      "        throw new Error(\"Falta la variable \" + v + \": ejecuta antes «Ver mis obras» y «Ver frentes de la obra» (carpeta 2. Supervisora → Mis obras).\");",
+                      "    }",
+                      "});",
+                      "// La geocerca exige que la lectura GPS no tenga más de 60 s respecto de la captura.",
+                      "var ahora = new Date().toISOString().replace(/\\.\\d{3}Z$/, \"Z\");",
+                      "pm.collectionVariables.set(\"fecha_ahora\", ahora);"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (201, 200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([201, 200]);",
+                      "});",
+                      "",
+                      "var a = pm.response.json().data;",
+                      "if (a) { pm.collectionVariables.set(\"id_instruccion\", a.id); console.log(\"Instrucción N.º \" + a.numero_correlativo); }"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Responder asientos",
+          "description": "Transiciones del ciclo oficial. Una transición no permitida responde 409.",
+          "item": [
+            {
+              "name": "Observar una consulta",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/asientos/{{id_consulta}}/observar",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "asientos",
+                    "{{id_consulta}}",
+                    "observar"
+                  ]
+                },
+                "description": "REGISTRADO → OBSERVADO. El comentario es obligatorio. Notifica al residente por FCM.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"comentario\": \"Falta adjuntar el ensayo técnico de mecánica de suelos.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Absolver una consulta",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/asientos/{{id_consulta}}/absolver",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "asientos",
+                    "{{id_consulta}}",
+                    "absolver"
+                  ]
+                },
+                "description": "REGISTRADO u OBSERVADO → CERRADO. Genera el sello SHA-256/HMAC y el token del QR. Si la consulta está OBSERVADA, primero el residente debe registrar una subsanación.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"descripcion\": \"Se absuelve: procede el método propuesto según especificaciones.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200, 409)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200, 409]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Dar conformidad a una notificación",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/asientos/{{id_notificacion}}/conformidad",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "asientos",
+                    "{{id_notificacion}}",
+                    "conformidad"
+                  ]
+                },
+                "description": "REGISTRADO → CERRADO con conformidad (la Notificación la cierra la supervisora).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"comentario\": \"Conforme con lo notificado.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver ficha imprimible con QR",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/asientos/{{id_asiento_cerrado}}/ficha",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "asientos",
+                    "{{id_asiento_cerrado}}",
+                    "ficha"
+                  ]
+                },
+                "description": "Ficha HTML del asiento cerrado con su código QR. Usa la vista «Preview» de Postman."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Incidencias",
+          "item": [
+            {
+              "name": "Ver incidencias de la obra",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/incidencias?id_obra={{id_obra}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "incidencias"
+                  ],
+                  "query": [
+                    {
+                      "key": "id_obra",
+                      "value": "{{id_obra}}",
+                      "description": ""
+                    }
+                  ]
+                },
+                "description": "Guarda la primera incidencia (sus fotos se ven en «Ver una incidencia»)."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});",
+                      "",
+                      "var lista = pm.response.json().data || [];",
+                      "pm.collectionVariables.set(\"id_evidencia\", \"\");",
+                      "if (lista.length) {",
+                      "    pm.collectionVariables.set(\"id_incidencia\", lista[0].id);",
+                      "    var ev = lista[0].evidencias || [];",
+                      "    if (ev.length) pm.collectionVariables.set(\"id_evidencia\", ev[0].id);",
+                      "    console.log(\"Incidencia: \" + lista[0].id + \" (\" + lista[0].estado + \")\");",
+                      "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver una incidencia",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/incidencias/{{id_incidencia}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "incidencias",
+                    "{{id_incidencia}}"
+                  ]
+                },
+                "description": "Detalle con sus evidencias y el SHA-256 de cada foto. Guarda la primera foto."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});",
+                      "",
+                      "var ev = (pm.response.json().data || {}).evidencias || [];",
+                      "if (ev.length) { pm.collectionVariables.set(\"id_evidencia\", ev[0].id); console.log(\"SHA-256: \" + ev[0].hash_sha256); }"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Pasar incidencia a «En atención»",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/incidencias/{{id_incidencia}}/estado",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "incidencias",
+                    "{{id_incidencia}}",
+                    "estado"
+                  ]
+                },
+                "description": "ABIERTA → EN_ATENCION. Responde 409 si la incidencia no está ABIERTA.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"EN_ATENCION\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200, 409)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200, 409]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Marcar incidencia como resuelta",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/incidencias/{{id_incidencia}}/estado",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "incidencias",
+                    "{{id_incidencia}}",
+                    "estado"
+                  ]
+                },
+                "description": "EN_ATENCION → RESUELTA.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"estado\": \"RESUELTA\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200, 409)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200, 409]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver foto de la evidencia",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/incidencias/evidencias/{{id_evidencia}}/archivo",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "incidencias",
+                    "evidencias",
+                    "{{id_evidencia}}",
+                    "archivo"
+                  ]
+                },
+                "description": "Descarga la imagen. Usa la pestaña «Body» de Postman para verla. Si la incidencia elegida no tiene foto, la petición se omite (prueba con «Reportar incidencia con foto»)."
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "// Se omite si la incidencia elegida no tiene foto (evita un 404 confuso).",
+                      "if (!pm.collectionVariables.get(\"id_evidencia\")) {",
+                      "    console.log(\"La incidencia elegida no tiene foto: ejecuta «Ver una incidencia» de una que sí tenga, \"",
+                      "        + \"o «Reportar incidencia con foto» como residente.\");",
+                      "    pm.execution.skipRequest();",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Panel y usuarios",
+          "item": [
+            {
+              "name": "Ver panel de indicadores",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/supervision/kpis-contractuales",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "supervision",
+                    "kpis-contractuales"
+                  ]
+                },
+                "description": "Consultas sin absolver, plazos vencidos y por vencer, incidencias abiertas y asientos por estado de las obras de la supervisora."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver reporte de la obra",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/obras/{{id_obra}}/reporte",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "obras",
+                    "{{id_obra}}",
+                    "reporte"
+                  ]
+                },
+                "description": "Reporte imprimible (HTML) con KPIs, frentes, asientos e incidencias. En Postman mira la pestaña «Preview». Supervisor y Administrador; el Residente recibe 403."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Ver residentes disponibles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/usuarios/residentes",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "residentes"
+                  ]
+                },
+                "description": "Residentes activos para asignar a una obra."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Notificaciones",
+          "description": "La app hace esto sola al iniciar sesión; aquí puedes probarlo manualmente.",
+          "item": [
+            {
+              "name": "Registrar token de notificaciones",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/fcm-token",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "fcm-token"
+                  ]
+                },
+                "description": "Asocia el token FCM del dispositivo a la supervisora. Reemplaza el valor por un token real.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fcm_token\": \"PEGA_AQUI_UN_TOKEN_FCM\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Quitar token de notificaciones",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/auth/fcm-token",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "fcm-token"
+                  ]
+                },
+                "description": "Desasocia el token (lo que hace la app al cerrar sesión)."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Respuesta esperada (200)\", function () {",
+                      "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                      "});"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Residente",
+      "description": "Ejecuta antes «Entrar como Residente» y, de la carpeta de la supervisora, «Ver mis obras» y «Ver frentes de la obra» para tener {{id_obra}} e {{id_frente}}.",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token_residente}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Ver mis obras",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/obras",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras"
+              ]
+            },
+            "description": "Obras asignadas al residente."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var obras = pm.response.json().data || [];",
+                  "pm.test(\"Hay al menos una obra asignada\", function () { pm.expect(obras.length).to.be.above(0); });",
+                  "// Solo la obra que el usuario tiene a su cargo hoy (las obras anteriores son de solo lectura).",
+                  "var vigentes = obras.filter(function (o) { return o.asignacion_vigente !== false; });",
+                  "var obra = vigentes[0] || obras[0];",
+                  "if (obras.length) {",
+                  "    pm.collectionVariables.set(\"id_obra\", obra.id);",
+                  "    console.log(\"Obra seleccionada: \" + obra.codigo_contrato + \" (id \" + obra.id + \")\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver frentes de mi obra",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/obras/{{id_obra}}/frentes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras",
+                "{{id_obra}}",
+                "frentes"
+              ]
+            },
+            "description": "Guarda el primer frente de la obra (id y coordenadas) para que «Escribir una consulta» pase la geocerca."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var frentes = pm.response.json().data || [];",
+                  "if (frentes.length) {",
+                  "    // Se usa el centro del frente: así la ubicación cumple d + a <= r.",
+                  "    pm.collectionVariables.set(\"id_frente\", frentes[0].id);",
+                  "    pm.collectionVariables.set(\"lat_frente\", frentes[0].latitud);",
+                  "    pm.collectionVariables.set(\"lon_frente\", frentes[0].longitud);",
+                  "    console.log(\"Frente seleccionado: \" + frentes[0].nombre_sector);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Escribir una consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos"
+              ]
+            },
+            "description": "BORRADOR → REGISTRADO. Genera un uuid_operacion nuevo; el servidor responde 201 con el número correlativo y notifica a la supervisora por FCM.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uuid_operacion\": \"{{uuid_consulta}}\",\n  \"id_obra\": {{id_obra}},\n  \"id_frente\": {{id_frente}},\n  \"tipo\": \"Consulta\",\n  \"titulo\": \"Consulta de prueba desde Postman\",\n  \"descripcion\": \"¿Se aprueba el uso de aditivo acelerante en el vaciado de mañana?\",\n  \"id_asiento_referencia\": null,\n  \"lat_registro\": {{lat_frente}},\n  \"lon_registro\": {{lon_frente}},\n  \"precision_m\": 5,\n  \"fecha_captura\": \"{{fecha_ahora}}\",\n  \"timestamp_ubicacion\": \"{{fecha_ahora}}\",\n  \"es_mock\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// uuid_operacion: lo genera el dispositivo y permite reintentar sin duplicar (idempotencia).",
+                  "pm.collectionVariables.set(\"uuid_consulta\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "",
+                  "// Sin obra y frente el cuerpo no sería un JSON válido: se avisa qué petición falta ejecutar.",
+                  "[\"id_obra\", \"id_frente\", \"lat_frente\", \"lon_frente\"].forEach(function (v) {",
+                  "    if (!pm.collectionVariables.get(v)) {",
+                  "        throw new Error(\"Falta la variable \" + v + \": ejecuta antes «Ver mis obras» y «Ver frentes de la obra» (carpeta 2. Supervisora → Mis obras).\");",
+                  "    }",
+                  "});",
+                  "// La geocerca exige que la lectura GPS no tenga más de 60 s respecto de la captura.",
+                  "var ahora = new Date().toISOString().replace(/\\.\\d{3}Z$/, \"Z\");",
+                  "pm.collectionVariables.set(\"fecha_ahora\", ahora);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (201)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201]);",
+                  "});",
+                  "",
+                  "var a = pm.response.json().data;",
+                  "if (a) { pm.collectionVariables.set(\"id_consulta\", a.id); console.log(\"Consulta N.º \" + a.numero_correlativo + \" (id \" + a.id + \")\"); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reenviar la misma consulta (no duplica)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos"
+              ]
+            },
+            "description": "Reintento con el MISMO uuid_operacion: el servidor responde 200 con el mismo asiento y el mismo número, sin crear un duplicado (idempotencia, reto R1).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uuid_operacion\": \"{{uuid_consulta}}\",\n  \"id_obra\": {{id_obra}},\n  \"id_frente\": {{id_frente}},\n  \"tipo\": \"Consulta\",\n  \"titulo\": \"Consulta de prueba desde Postman\",\n  \"descripcion\": \"¿Se aprueba el uso de aditivo acelerante en el vaciado de mañana?\",\n  \"id_asiento_referencia\": null,\n  \"lat_registro\": {{lat_frente}},\n  \"lon_registro\": {{lon_frente}},\n  \"precision_m\": 5,\n  \"fecha_captura\": \"{{fecha_ahora}}\",\n  \"timestamp_ubicacion\": \"{{fecha_ahora}}\",\n  \"es_mock\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Sin obra y frente el cuerpo no sería un JSON válido: se avisa qué petición falta ejecutar.",
+                  "[\"id_obra\", \"id_frente\", \"lat_frente\", \"lon_frente\"].forEach(function (v) {",
+                  "    if (!pm.collectionVariables.get(v)) {",
+                  "        throw new Error(\"Falta la variable \" + v + \": ejecuta antes «Ver mis obras» y «Ver frentes de la obra» (carpeta 2. Supervisora → Mis obras).\");",
+                  "    }",
+                  "});",
+                  "// La geocerca exige que la lectura GPS no tenga más de 60 s respecto de la captura.",
+                  "var ahora = new Date().toISOString().replace(/\\.\\d{3}Z$/, \"Z\");",
+                  "pm.collectionVariables.set(\"fecha_ahora\", ahora);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "pm.test(\"Es el mismo asiento (no se duplicó)\", function () {",
+                  "    pm.expect(pm.response.json().data.id).to.eql(Number(pm.collectionVariables.get(\"id_consulta\")));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Escribir una consulta fuera de la obra",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos"
+              ]
+            },
+            "description": "Coordenadas a ~1 km del frente: el servidor rechaza con 422 FUERA_DE_GEOCERCA (d + a > r).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uuid_operacion\": \"{{uuid_fuera}}\",\n  \"id_obra\": {{id_obra}},\n  \"id_frente\": {{id_frente}},\n  \"tipo\": \"Consulta\",\n  \"titulo\": \"Consulta fuera de la geocerca\",\n  \"descripcion\": \"Esta consulta debe ser rechazada por la geocerca.\",\n  \"id_asiento_referencia\": null,\n  \"lat_registro\": -6.78,\n  \"lon_registro\": -79.84,\n  \"precision_m\": 5,\n  \"fecha_captura\": \"{{fecha_ahora}}\",\n  \"timestamp_ubicacion\": \"{{fecha_ahora}}\",\n  \"es_mock\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"uuid_fuera\", pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "",
+                  "// Sin obra y frente el cuerpo no sería un JSON válido: se avisa qué petición falta ejecutar.",
+                  "[\"id_obra\", \"id_frente\", \"lat_frente\", \"lon_frente\"].forEach(function (v) {",
+                  "    if (!pm.collectionVariables.get(v)) {",
+                  "        throw new Error(\"Falta la variable \" + v + \": ejecuta antes «Ver mis obras» y «Ver frentes de la obra» (carpeta 2. Supervisora → Mis obras).\");",
+                  "    }",
+                  "});",
+                  "// La geocerca exige que la lectura GPS no tenga más de 60 s respecto de la captura.",
+                  "var ahora = new Date().toISOString().replace(/\\.\\d{3}Z$/, \"Z\");",
+                  "pm.collectionVariables.set(\"fecha_ahora\", ahora);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (422)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([422]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dar conformidad a una instrucción",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos/{{id_instruccion}}/conformidad",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos",
+                "{{id_instruccion}}",
+                "conformidad"
+              ]
+            },
+            "description": "REGISTRADO → CERRADO: la Instrucción la cierra el residente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentario\": \"Conforme: se ejecutará lo indicado.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reportar incidencia sin foto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos/{{id_consulta}}/incidencias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos",
+                "{{id_consulta}}",
+                "incidencias"
+              ]
+            },
+            "description": "Incidencia técnica sobre un asiento REGISTRADO u OBSERVADO (409 si está CERRADO).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"uuid_operacion\": \"{{$guid}}\",\n  \"tipo_incidencia\": \"Clima adverso\",\n  \"descripcion\": \"Lluvia intensa impidió el vaciado programado.\",\n  \"impacto_contractual\": \"Ampliación de plazo de 1 día\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (201, 200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 200]);",
+                  "});",
+                  "",
+                  "var i = pm.response.json().data;",
+                  "if (i) pm.collectionVariables.set(\"id_incidencia\", i.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reportar incidencia con foto",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/asientos/{{id_consulta}}/incidencias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos",
+                "{{id_consulta}}",
+                "incidencias"
+              ]
+            },
+            "description": "Envío multipart/form-data. En la fila «fotos» pulsa «Select Files» y elige un JPG o PNG. El servidor calcula el SHA-256 de la foto.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "uuid_operacion",
+                  "value": "{{$guid}}",
+                  "type": "text"
+                },
+                {
+                  "key": "tipo_incidencia",
+                  "value": "Vicio oculto",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "Tubería no indicada en planos a -1.20 m.",
+                  "type": "text"
+                },
+                {
+                  "key": "impacto_contractual",
+                  "value": "Por evaluar",
+                  "type": "text"
+                },
+                {
+                  "key": "fotos",
+                  "type": "file",
+                  "src": [],
+                  "description": "Elige una foto (JPEG, PNG o WebP)"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (201, 200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 200]);",
+                  "});",
+                  "",
+                  "var i = pm.response.json().data;",
+                  "if (i) {",
+                  "    pm.collectionVariables.set(\"id_incidencia\", i.id);",
+                  "    var ev = i.evidencias || [];",
+                  "    if (ev.length) { pm.collectionVariables.set(\"id_evidencia\", ev[0].id); console.log(\"SHA-256: \" + ev[0].hash_sha256); }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Administrador",
+      "description": "Ejecuta antes «Entrar como Administrador».",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{token_admin}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "Ver todas las obras",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/obras",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras"
+              ]
+            },
+            "description": "El administrador ve todas las obras."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var obras = pm.response.json().data || [];",
+                  "pm.test(\"Hay al menos una obra asignada\", function () { pm.expect(obras.length).to.be.above(0); });",
+                  "// Solo la obra que el usuario tiene a su cargo hoy (las obras anteriores son de solo lectura).",
+                  "var vigentes = obras.filter(function (o) { return o.asignacion_vigente !== false; });",
+                  "var obra = vigentes[0] || obras[0];",
+                  "if (obras.length) {",
+                  "    pm.collectionVariables.set(\"id_obra\", obra.id);",
+                  "    console.log(\"Obra seleccionada: \" + obra.codigo_contrato + \" (id \" + obra.id + \")\");",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver residentes disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/residentes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "residentes"
+              ]
+            },
+            "description": "Para elegir a quién asignar."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var r = (pm.response.json().data || []);",
+                  "if (r.length) pm.collectionVariables.set(\"id_residente\", r[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver supervisores disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/supervisores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "supervisores"
+              ]
+            },
+            "description": "Supervisores activos para asignar a una obra (solo Administrador)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "var s = (pm.response.json().data || []);",
+                  "if (s.length) pm.collectionVariables.set(\"id_supervisor\", s[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Asignar residente y supervisor a una obra",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/obras/{{id_obra}}/asignacion",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras",
+                "{{id_obra}}",
+                "asignacion"
+              ]
+            },
+            "description": "Usa los ids de usuario. Con los datos de demostración: residente 2, supervisora 3.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_residente\": 2,\n  \"id_supervisor\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver panel de indicadores de todas las obras",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/supervision/kpis-contractuales",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "supervision",
+                "kpis-contractuales"
+              ]
+            },
+            "description": "KPIs consolidados de todas las obras."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar una obra nueva con responsables libres",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/obras",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras"
+              ]
+            },
+            "description": "Con los datos de demostración, residente3 (id 6) y supervisor3 (id 7) están libres. La segunda vez responde 409 CODIGO_DUPLICADO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_contrato\": \"OBRA-2026-LAM-03\",\n  \"nombre\": \"Mejoramiento de pistas en Lambayeque\",\n  \"lat_referencia\": -6.7011,\n  \"lon_referencia\": -79.9061,\n  \"plazo_absolucion_dias\": 7,\n  \"estado\": \"En ejecución\",\n  \"id_residente\": 6,\n  \"id_supervisor\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (201, 409)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 409]);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"id_obra_nueva\", pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Agregar un frente a la obra nueva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/obras/{{id_obra_nueva}}/frentes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras",
+                "{{id_obra_nueva}}",
+                "frentes"
+              ]
+            },
+            "description": "Ejecuta antes «Registrar una obra nueva…» para tener id_obra_nueva.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_sector\": \"Sector A: Plaza de Armas\",\n  \"latitud\": -6.7011,\n  \"longitud\": -79.9061,\n  \"radio_metros\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (201)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paralizar la obra nueva",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/obras/{{id_obra_nueva}}/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras",
+                "{{id_obra_nueva}}",
+                "estado"
+              ]
+            },
+            "description": "Motivo obligatorio. Paralizada sigue aceptando asientos. La segunda vez responde 409 MISMO_ESTADO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Paralizada\",\n  \"comentario\": \"Paralización por lluvias intensas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200, 409)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 409]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reanudar la obra nueva",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/obras/{{id_obra_nueva}}/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras",
+                "{{id_obra_nueva}}",
+                "estado"
+              ]
+            },
+            "description": "Vuelve a «En ejecución». «Con observaciones» no se elige: se calcula con los asientos Observados (422).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"En ejecución\",\n  \"comentario\": \"Se reanudan los trabajos\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200, 409)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 409]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Intentar registrar una obra con un residente que ya tiene obra",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/obras",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras"
+              ]
+            },
+            "description": "residente@ (id 2) ya está a cargo de OBRA-2026-CHIC-01: 409 USUARIO_OCUPADO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_contrato\": \"OBRA-2026-NO-01\",\n  \"nombre\": \"No debe crearse\",\n  \"lat_referencia\": -6.77,\n  \"lon_referencia\": -79.84,\n  \"id_residente\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (409)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([409]);",
+                  "});",
+                  "pm.test(\"codigo USUARIO_OCUPADO\", function () {",
+                  "    pm.expect(pm.response.json().codigo).to.eql(\"USUARIO_OCUPADO\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ver todos los usuarios",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Cuentas con su rol, estado (activo) y la obra que tienen a cargo."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear un usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "description": "Contraseña inicial de al menos 8 caracteres. La segunda vez responde 409 CORREO_DUPLICADO.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ing. Pedro Castillo (Residente)\",\n  \"correo\": \"residente4@sitelog.pe\",\n  \"rol\": \"Residente\",\n  \"colegiatura\": \"CIP-270011\",\n  \"password\": \"residente123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (201, 409)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 409]);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set(\"id_usuario_nuevo\", pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Desactivar el usuario creado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios/{{id_usuario_nuevo}}/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id_usuario_nuevo}}",
+                "estado"
+              ]
+            },
+            "description": "Cierra sus sesiones al instante (401 USUARIO_INACTIVO) y ya no puede iniciar sesión.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Volver a activar el usuario creado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios/{{id_usuario_nuevo}}/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id_usuario_nuevo}}",
+                "estado"
+              ]
+            },
+            "description": "Puede volver a iniciar sesión con su contraseña.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Editar el usuario creado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usuarios/{{id_usuario_nuevo}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id_usuario_nuevo}}"
+              ]
+            },
+            "description": "Solo cambia los campos enviados. Sin «password», la contraseña se mantiene. El rol solo cambia si la cuenta no tiene registros (409 USUARIO_CON_REGISTROS).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"colegiatura\": \"CIP-270012\",\n  \"password\": \"residente456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar el usuario creado",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/{{id_usuario_nuevo}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id_usuario_nuevo}}"
+              ]
+            },
+            "description": "Solo se borra una cuenta sin registros (nunca registró asientos ni tuvo obras); si los tiene, 409 USUARIO_CON_REGISTROS y se desactiva en su lugar."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar otra vez el usuario (ya no existe)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/usuarios/{{id_usuario_nuevo}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id_usuario_nuevo}}"
+              ]
+            },
+            "description": "Responde 404: la cuenta ya fue eliminada."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (404)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([404]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Verificar ficha (sin sesión)",
+      "description": "Endpoint público (lo que abre el QR). Ejecuta antes «Ver asientos de la obra» para tener {{token_verificacion}} de un asiento cerrado.",
+      "auth": {
+        "type": "noauth"
+      },
+      "item": [
+        {
+          "name": "Verificar ficha con su token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/verificar/{{token_verificacion}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "verificar",
+                "{{token_verificacion}}"
+              ]
+            },
+            "description": "Recalcula hash y sello HMAC: VÁLIDO o ALTERADO."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (200)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200]);",
+                  "});",
+                  "",
+                  "pm.test(\"El resultado es VÁLIDO o ALTERADO\", function () {",
+                  "    pm.expect(pm.response.json().data.resultado).to.be.oneOf([\"VÁLIDO\", \"ALTERADO\"]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verificar un token que no existe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/verificar/TokenInexistente123",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "verificar",
+                "TokenInexistente123"
+              ]
+            },
+            "description": "Debe responder 404 con resultado NO_ENCONTRADO."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (404)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([404]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Errores esperados",
+      "description": "Comprueba que la API protege los datos y aplica las reglas de negocio.",
+      "item": [
+        {
+          "name": "Ver obras sin iniciar sesión",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/obras",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "obras"
+              ]
+            },
+            "description": "Sin token JWT: 401.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (401)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([401]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Residente intenta observar un asiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos/{{id_consulta}}/observar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos",
+                "{{id_consulta}}",
+                "observar"
+              ]
+            },
+            "description": "Solo la supervisora observa: 403.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentario\": \"No debería poder\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_residente}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (403)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([403]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Observar un asiento ya cerrado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos/{{id_asiento_cerrado}}/observar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos",
+                "{{id_asiento_cerrado}}",
+                "observar"
+              ]
+            },
+            "description": "Un asiento CERRADO es final: transición no permitida, 409.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentario\": \"Intento sobre un cerrado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_supervisora}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (409)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([409]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Observar sin comentario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/asientos/{{id_consulta}}/observar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "asientos",
+                "{{id_consulta}}",
+                "observar"
+              ]
+            },
+            "description": "El comentario es obligatorio: 422 (o 409 si la consulta ya no está REGISTRADA).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentario\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_supervisora}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Respuesta esperada (422, 409)\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([422, 409]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000",
+      "type": "string"
+    },
+    {
+      "key": "token_supervisora",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_residente",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_admin",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_obra",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "id_frente",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "lat_frente",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "lon_frente",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_consulta",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_notificacion",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_instruccion",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_asiento_cerrado",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_verificacion",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_incidencia",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_evidencia",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_residente",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_supervisor",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "uuid_consulta",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "uuid_instruccion",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "uuid_fuera",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fecha_ahora",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "id_obra_nueva",
+      "value": ""
+    },
+    {
+      "key": "id_usuario_nuevo",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/pbProcesando"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espacio_l">
+
+            <!-- Encabezado -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.SiteLog.Tarjeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/espacio_l">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvNumero"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.SiteLog.CodigoTitulo"
+                            android:textColor="@color/primary"
+                            tools:text="N.º 12" />
+
+                        <TextView
+                            android:id="@+id/tvTipo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/espacio_s"
+                            android:layout_weight="1"
+                            android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo"
+                            tools:text="Consulta" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipEstado"
+                            style="@style/Widget.SiteLog.ChipEstado"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            tools:text="Registrado" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvTitulo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_s"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Titulo"
+                        tools:text="Interferencia con tubería de agua no identificada" />
+
+                    <TextView
+                        android:id="@+id/tvPlazoVencido"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:text="@string/indicador_plazo_vencido"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                        android:textColor="@color/plazo_vencido"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/tvDescripcion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_m"
+                        android:lineSpacingMultiplier="1.15"
+                        android:textAppearance="@style/TextAppearance.SiteLog.CuerpoPrincipal"
+                        android:textColor="@color/text_primary"
+                        android:textIsSelectable="true"
+                        tools:text="Se encontró tubería de PVC de 4 pulgadas a profundidad de -1.20 m." />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Estado de envío (solo borradores) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardEnvio"
+                style="@style/Widget.SiteLog.Tarjeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/espacio_l">
+
+                    <TextView
+                        android:id="@+id/tvEnvioEstado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.SiteLog.InterfazMedio"
+                        tools:text="S/N — pendiente de envío" />
+
+                    <TextView
+                        android:id="@+id/tvEnvioDetalle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_xs"
+                        android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo"
+                        tools:text="Se enviará automáticamente al recuperar la conexión." />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espacio_s"
+                        android:gravity="end"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEliminar"
+                            style="@style/Widget.SiteLog.BotonTexto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/detalle_eliminar"
+                            android:textAllCaps="false"
+                            android:textColor="@color/plazo_vencido" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEditar"
+                            style="@style/Widget.SiteLog.BotonContorno"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/espacio_s"
+                            android:text="@string/detalle_editar"
+                            android:textAllCaps="false" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnReintentar"
+                            style="@style/Widget.SiteLog.BotonContorno"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/espacio_s"
+                            android:text="@string/detalle_reintentar_envio"
+                            android:textAllCaps="false" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Datos del registro -->
+            <TextView
+                style="@style/Widget.SiteLog.TituloSeccion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_seccion_registro" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.SiteLog.Tarjeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/contenedorDatos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/espacio_l" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Solo en builds debug: demostración de idempotencia del reto R1 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProbarIdempotencia"
+                style="@style/Widget.SiteLog.BotonTexto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:text="@string/detalle_probar_idempotencia"
+                android:textAllCaps="false"
+                android:visibility="gone"
+                app:icon="@drawable/ic_sync" />
+
+            <!-- Ficha imprimible con QR (solo asientos CERRADO, sección 9.2) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerFicha"
+                style="@style/Widget.SiteLog.BotonContorno"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_m"
+                android:text="@string/detalle_ver_ficha"
+                android:textAllCaps="false"
+                android:visibility="gone"
+                app:icon="@drawable/ic_description" />
+
+            <!-- Incidencias técnicas y evidencias (Módulo 4); también las pendientes de envío -->
+            <TextView
+                android:id="@+id/tvTituloIncidencias"
+                style="@style/Widget.SiteLog.TituloSeccion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/detalle_seccion_incidencias"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/contenedorIncidencias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- Información del servidor: respuestas, vínculos e historial -->
+            <LinearLayout
+                android:id="@+id/seccionRemota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvRemotoEstado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espacio_l"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Cuerpo"
+                    android:visibility="gone"
+                    tools:text="Sin conexión: no se pudieron cargar las respuestas ni el historial."
+                    tools:visibility="visible" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReintentarRemoto"
+                    style="@style/Widget.SiteLog.BotonTexto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/accion_reintentar"
+                    android:textAllCaps="false"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvTituloRespuestas"
+                    style="@style/Widget.SiteLog.TituloSeccion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detalle_seccion_respuestas"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/contenedorRespuestas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvTituloVinculados"
+                    style="@style/Widget.SiteLog.TituloSeccion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detalle_seccion_vinculados"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/contenedorVinculados"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/tvTituloHistorial"
+                    style="@style/Widget.SiteLog.TituloSeccion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detalle_seccion_historial"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/contenedorHistorial"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Transiciones permitidas para el rol y el estado actual (sección 5.2) -->
+    <LinearLayout
+        android:id="@+id/barraAcciones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_white"
+        android:elevation="8dp"
+        android:gravity="end"
+        android:orientation="horizontal"
+        android:padding="@dimen/espacio_m"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</LinearLayout>

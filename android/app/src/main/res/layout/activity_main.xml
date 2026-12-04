@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar arriba, contenido al centro y barra inferior por rol (Obras · Pendientes · Panel · Perfil). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_ventana"
+    android:orientation="vertical">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/coordinator"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            app:elevation="0dp"
+            app:liftOnScroll="false">
+
+            <!-- Alto mínimo estándar, pero crece con el texto: con la fuente del sistema agrandada el
+                 subtítulo (usuario · rol) ya no se recorta por abajo. -->
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:subtitleCentered="true"
+                app:subtitleTextAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                app:titleCentered="true"
+                app:titleTextAppearance="@style/TextAppearance.SiteLog.BarraTitulo"
+                app:titleTextColor="@color/text_primary" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/navHostFragment"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:defaultNavHost="true"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <!-- Aviso de conexión con el servidor (ServidorMonitor): aparece solo, sin actualizar la pantalla. -->
+    <TextView
+        android:id="@+id/tvAvisoServidor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/aviso_sin_conexion_fondo"
+        android:drawablePadding="@dimen/espacio_s"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/espacio_l"
+        android:paddingVertical="@dimen/espacio_s"
+        android:text="@string/aviso_servidor_caido"
+        android:textAppearance="@style/TextAppearance.SiteLog.Interfaz"
+        android:textColor="@color/aviso_sin_conexion_texto"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_cloud_off"
+        app:drawableTint="@color/aviso_sin_conexion_texto" />
+
+    <!-- Visible solo en las pantallas principales; se oculta en el Login y en los detalles. -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_barra_inferior"
+        android:elevation="12dp"
+        android:visibility="gone"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemIconTint="@color/nav_inferior_item"
+        app:itemTextColor="@color/nav_inferior_item"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_inferior" />
+
+</LinearLayout>

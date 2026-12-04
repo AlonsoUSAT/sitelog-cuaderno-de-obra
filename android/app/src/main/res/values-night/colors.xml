@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta cálida en modo oscuro. Todo el texto supera 7:1 sobre las superficies (#24201D). -->
+    <color name="primary">#FFAE85</color>
+    <color name="primary_dark">#F28C5B</color>
+    <color name="primary_light">#F28C5B</color>
+    <color name="on_primary">#2A1408</color>
+    <color name="status_bar">#171513</color>
+
+    <color name="secondary">#FFAE85</color>
+    <color name="secondary_dark">#F28C5B</color>
+    <color name="secondary_light">#5A3524</color>
+    <color name="on_secondary">#2A1408</color>
+
+    <color name="accent_amber">#F7C948</color>
+    <color name="crema_soft">#3A2A20</color>
+
+    <color name="fondo_degradado_inicio">#171513</color>
+    <color name="fondo_degradado_fin">#2C1F17</color>
+    <color name="superficie_vidrio">#F224201D</color>
+
+    <color name="estado_borrador">#BDBDBD</color>
+    <color name="estado_registrado">#8FC3FF</color>
+    <color name="estado_observado">#FFB74D</color>
+    <color name="estado_cerrado">#81C784</color>
+    <color name="plazo_vencido">#EF9A9A</color>
+
+    <color name="background_light">#171513</color>
+    <color name="surface_white">#24201D</color>
+    <color name="text_primary">#F5F2EE</color>
+    <color name="text_secondary">#BDB6AF</color>
+    <color name="divider">#3A3430</color>
+    <!-- Aviso de conexión con el servidor (activity_main): contraste AA en ambos temas -->
+    <color name="aviso_sin_conexion_fondo">#4A4340</color>
+    <color name="aviso_sin_conexion_texto">#FFFFFF</color>
+    <color name="aviso_conectado_fondo">#1B5E20</color>
+    <color name="aviso_conectado_texto">#FFFFFF</color>
+</resources>

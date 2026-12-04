@@ -1,0 +1,14 @@
+# Configuración local de SiteLog (leída por app/build.gradle.kts). NO se versiona (.gitignore).
+# Tras cambiar un valor, sincroniza Gradle (Sync Now) y vuelve a ejecutar la app.
+
+# --- Backend Flask -> BuildConfig.BASE_URL (debe terminar en "/") ---
+#   USB con adb reverse (automático al compilar):   http://127.0.0.1:5000/
+#   Emulador de Android Studio:                      http://10.0.2.2:5000/
+#   Teléfono por WiFi (IP de tu PC, ver ipconfig):    http://192.168.1.X:5000/
+BASE_URL=http://127.0.0.1:5000/
+
+# --- Google Maps SDK for Android (Módulo 7) ---
+# Créala en Google Cloud Console > APIs y servicios > Credenciales, habilita "Maps SDK for Android"
+# y restríngela a la app (paquete pe.edu.usat.sitelog + huella SHA-1 de tu keystore de debug).
+# Si la dejas vacía, la app funciona igual y muestra los frentes como lista con su distancia.
+MAPS_API_KEY=

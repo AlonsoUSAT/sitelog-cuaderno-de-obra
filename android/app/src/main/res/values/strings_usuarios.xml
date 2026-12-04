@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Administrador: gestión de cuentas desde la app. -->
+<resources>
+    <string name="usuarios_titulo">Usuarios</string>
+    <string name="usuarios_perfil_boton">Gestionar usuarios</string>
+    <string name="usuarios_perfil_seccion">Administración</string>
+    <string name="usuarios_nuevo">Nuevo usuario</string>
+    <plurals name="usuarios_total">
+        <item quantity="one">%d usuario · toca uno para ver, editar, desactivar o eliminar</item>
+        <item quantity="other">%d usuarios · toca uno para ver, editar, desactivar o eliminar</item>
+    </plurals>
+    <string name="usuarios_obra_actual">A cargo de %1$s</string>
+    <string name="usuarios_obra_todas">Ve todas las obras</string>
+    <string name="usuarios_libre">Libre: se puede asignar a una obra</string>
+    <string name="usuarios_libre_inactivo">Sin obra · actívalo para poder asignarlo</string>
+    <string name="usuarios_ninguna">ninguna</string>
+    <string name="usuarios_inactivo">Inactivo</string>
+    <string name="usuarios_detalle">Correo: %1$s\nRol: %2$s\nColegiatura: %3$s\nObra a cargo: %4$s</string>
+    <string name="usuarios_desactivar">Desactivar</string>
+    <string name="usuarios_activar">Activar</string>
+    <string name="usuarios_desactivar_titulo">¿Desactivar la cuenta?</string>
+    <string name="usuarios_desactivar_mensaje">%1$s ya no podrá iniciar sesión y su sesión se cerrará en todos sus dispositivos. Podrás volver a activarla cuando quieras.</string>
+    <string name="usuarios_activado">%1$s puede volver a iniciar sesión</string>
+    <string name="usuarios_desactivado">%1$s fue desactivado</string>
+    <string name="usuarios_error_titulo">No se pudieron cargar los usuarios</string>
+
+    <string name="usuario_nuevo_titulo">Nuevo usuario</string>
+    <string name="usuario_nombre">Nombre completo</string>
+    <string name="usuario_correo">Correo electrónico</string>
+    <string name="usuario_rol">Rol</string>
+    <string name="usuario_colegiatura">Colegiatura (opcional)</string>
+    <string name="usuario_colegiatura_ayuda">De 6 a 10 caracteres, en mayúsculas. Por ejemplo: CIP-245890</string>
+    <string name="usuario_password">Contraseña inicial</string>
+    <string name="usuario_password_ayuda">Mínimo 8 caracteres. Entrégasela al usuario para su primer ingreso.</string>
+    <string name="usuario_crear">Crear usuario</string>
+    <string name="usuario_creando">Creando…</string>
+    <string name="usuario_creado">Cuenta creada: %1$s (%2$s)</string>
+    <string name="usuario_error_nombre">Ingresa el nombre</string>
+    <string name="usuario_error_correo">Ingresa un correo válido</string>
+    <string name="usuario_error_rol">Elige el rol</string>
+    <string name="usuario_error_colegiatura">De 6 a 10 caracteres: letras, números y guion (por ejemplo CIP-245890)</string>
+    <string name="usuario_error_password">Mínimo 8 caracteres, con letras y números, sin espacios al inicio ni al final</string>
+    <string name="usuario_error_nombre_formato">De 3 a 120 caracteres: letras, espacios, punto, guion y paréntesis (por ejemplo Ing. Ana Torres)</string>
+
+    <!-- Editar y eliminar -->
+    <string name="usuarios_editar">Editar</string>
+    <string name="usuarios_eliminar">Eliminar</string>
+    <string name="usuarios_eliminar_titulo">¿Eliminar la cuenta?</string>
+    <string name="usuarios_eliminar_mensaje">Se borrará la cuenta de %1$s. Esta acción no se puede deshacer.</string>
+    <string name="usuarios_eliminado">Se eliminó la cuenta de %1$s</string>
+    <string name="usuarios_no_eliminable">No se puede eliminar: tiene registros en el Cuaderno de Obra u obras asignadas. Desactívala para que no pueda ingresar.</string>
+    <string name="usuarios_tu_cuenta">Es tu cuenta: puedes editar tus datos, pero no desactivarla ni eliminarla.</string>
+    <string name="usuario_editar_titulo">Editar usuario</string>
+    <string name="usuario_guardar">Guardar cambios</string>
+    <string name="usuario_guardando">Guardando…</string>
+    <string name="usuario_actualizado">Se actualizaron los datos de %1$s</string>
+    <string name="usuario_password_nueva">Nueva contraseña (opcional)</string>
+    <string name="usuario_password_nueva_ayuda">Déjala vacía para mantener la actual. Mínimo 8 caracteres.</string>
+    <string name="usuario_rol_bloqueado">No se puede cambiar: ya tiene registros u obras con este rol</string>
+    <string name="usuario_rol_propio">No puedes cambiar el rol de tu propia cuenta</string>
+</resources>

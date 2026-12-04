@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Capas visibles (Módulo 7: frentes y asientos por estado) -->
+    <HorizontalScrollView
+        android:id="@+id/barraCapas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_white"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/espacio_l"
+            android:paddingVertical="@dimen/espacio_xs"
+            app:singleLine="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFrentes"
+                style="@style/Widget.SiteLog.ChipFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/mapa_capa_frentes" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipRegistrados"
+                style="@style/Widget.SiteLog.ChipFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/estado_registrado"
+                app:chipIcon="@drawable/ic_place"
+                app:chipIconTint="@color/estado_registrado"
+                app:chipIconVisible="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipObservados"
+                style="@style/Widget.SiteLog.ChipFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/estado_observado"
+                app:chipIcon="@drawable/ic_place"
+                app:chipIconTint="@color/estado_observado"
+                app:chipIconVisible="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipCerrados"
+                style="@style/Widget.SiteLog.ChipFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/estado_cerrado"
+                app:chipIcon="@drawable/ic_place"
+                app:chipIconTint="@color/estado_cerrado"
+                app:chipIconVisible="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipVencidos"
+                style="@style/Widget.SiteLog.ChipFiltro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mapa_solo_vencidos"
+                app:chipIcon="@drawable/ic_place"
+                app:chipIconTint="@color/plazo_vencido"
+                app:chipIconVisible="true" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- El SupportMapFragment se agrega por código solo si hay API key configurada -->
+        <FrameLayout
+            android:id="@+id/contenedorMapa"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Sin API key: lista de frentes ordenados por distancia (la proximidad funciona igual) -->
+        <LinearLayout
+            android:id="@+id/grupoSinMapa"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/crema_soft"
+                android:padding="@dimen/espacio_m"
+                android:text="@string/mapa_sin_api_key"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                android:textColor="@color/text_primary" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFrentes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingVertical="@dimen/espacio_s"
+                tools:listitem="@layout/item_frente" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Proximidad al frente seleccionado (regla d + a ≤ r) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardProximidad"
+        style="@style/Widget.SiteLog.Tarjeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/espacio_s"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espacio_m">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvFrenteNombre"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.SiteLog.InterfazMedio"
+                    android:textColor="@color/text_primary"
+                    tools:text="Sector A: Frente de prueba" />
+
+                <ImageButton
+                    android:id="@+id/btnCerrarProximidad"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/accion_cerrar"
+                    android:src="@drawable/ic_close"
+                    app:tint="@color/text_secondary" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvProximidadEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SiteLog.Interfaz"
+                android:textStyle="bold"
+                tools:text="Dentro de la geocerca: puedes confirmar el envío" />
+
+            <TextView
+                android:id="@+id/tvProximidadFormula"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:fontFamily="monospace"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                tools:text="d = 18.4 m · a = 6.0 m · r = 50.0 m\nd + a = 24.4 m ≤ 50.0 m" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnComoLlegar"
+                style="@style/Widget.SiteLog.BotonContorno"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:text="@string/mapa_como_llegar"
+                android:textAllCaps="false"
+                app:icon="@drawable/ic_directions" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

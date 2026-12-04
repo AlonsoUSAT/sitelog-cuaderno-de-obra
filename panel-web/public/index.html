@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F4F2EF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171513" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <title>SiteLog · Panel de monitoreo</title>
+    <meta name="description" content="Panel web de monitoreo y verificación del Cuaderno de Obra digital SiteLog">
+    <link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+    <!-- Leaflet 1.9.4 (BSD-2-Clause) + teselas de OpenStreetMap: mapa sin API key. -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body>
+<header class="barra">
+    <a href="/" data-link class="marca">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path d="M10,86.0h76v3h-76z" fill="currentColor"/><path d="M30.0,79.8h28.0v6.2h-28.0zM33.0,81.39999999999999h5v3.2h-5zM41.5,81.39999999999999h5v3.2h-5zM50.0,81.39999999999999h5v3.2h-5z" fill="#F28C5B" fill-rule="evenodd"/><path d="M30.0,72.8h28.0v6.2h-28.0zM33.0,74.39999999999999h5v3.2h-5zM41.5,74.39999999999999h5v3.2h-5zM50.0,74.39999999999999h5v3.2h-5z" fill="#F28C5B" fill-rule="evenodd"/><path d="M30.0,65.8h28.0v6.2h-28.0zM33.0,67.39999999999999h5v3.2h-5zM41.5,67.39999999999999h5v3.2h-5zM50.0,67.39999999999999h5v3.2h-5z" fill="#F28C5B" fill-rule="evenodd"/><path d="M30.0,58.8h28.0v6.2h-28.0zM33.0,60.4h5v3.2h-5zM41.5,60.4h5v3.2h-5zM50.0,60.4h5v3.2h-5z" fill="#F28C5B" fill-rule="evenodd"/><path d="M30.0,51.8h28.0v6.2h-28.0zM33.0,53.4h5v3.2h-5zM41.5,53.4h5v3.2h-5zM50.0,53.4h5v3.2h-5z" fill="#F28C5B" fill-rule="evenodd"/><path d="M30.0,44.8h28.0v6.2h-28.0zM33.0,46.4h5v3.2h-5zM41.5,46.4h5v3.2h-5zM50.0,46.4h5v3.2h-5z" fill="#F28C5B" fill-rule="evenodd"/><path d="M30.0,37.8h28.0v6.2h-28.0zM33.0,39.4h5v3.2h-5zM41.5,39.4h5v3.2h-5zM50.0,39.4h5v3.2h-5z" fill="#F28C5B" fill-rule="evenodd"/><path d="M30.0,30.8h3v6.2h-3z M55.0,30.8h3v6.2h-3z M41.0,32.8h3v4.2h-3z M30.0,30.8h28.0v1.6h-28.0z" fill="#F28C5B" fill-rule="evenodd"/><g><path d="M66,14h4v72.0h-4z" fill="#F7C948"/><path d="M66,20L70,26L66,32L70,38L66,44L70,50L66,56L70,62L66,68L70,74L66,80L70,86" fill="none" stroke="currentColor" stroke-width="0.8"/><path d="M22,12h58v3.5h-58z M66,12L68,5L70,12z" fill="#F7C948"/><path d="M68,5L24,12 M68,5L79,12" fill="none" stroke="currentColor" stroke-width="0.7"/><path d="M73,15.5h7v5h-7z M61.5,15.5h4.5v4h-4.5z M36.5,15.5h4v2h-4z" fill="currentColor"/></g><g transform="translate(0 0)"><path d="M38.5,17.5V22" fill="none" stroke="currentColor" stroke-width="0.8"/><path d="M36,22h5v3h-5z" fill="currentColor"/><path d="M38.5,25L32,27.2 M38.5,25L45,27.2" fill="none" stroke="currentColor" stroke-width="0.6"/><path d="M30.5,27.2h16v1.8h-16z" fill="#F7C948"/></g></svg>
+        <span>SiteLog <small>Panel</small></span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Principal"></nav>
+</header>
+
+<main id="vista" class="vista" tabindex="-1">
+    <p class="cargando">Cargando…</p>
+</main>
+
+<dialog id="dialogo" class="dialogo" aria-labelledby="dialogo-titulo">
+    <div class="dialogo-cabecera">
+        <h2 id="dialogo-titulo"></h2>
+        <button type="button" class="boton-icono" data-cerrar aria-label="Cerrar">✕</button>
+    </div>
+    <div id="dialogo-cuerpo" class="dialogo-cuerpo"></div>
+</dialog>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/config.js"></script>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

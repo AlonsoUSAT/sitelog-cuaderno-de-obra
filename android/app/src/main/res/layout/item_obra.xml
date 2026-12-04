@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.SiteLog.Tarjeta"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/espacio_l"
+    android:layout_marginVertical="@dimen/espacio_s"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_l">
+
+        <!-- Código de contrato + estado de la obra -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvCodigoContrato"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.SiteLog.Codigo"
+                android:textColor="@color/primary"
+                tools:text="OBRA-2026-CHIC-01" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipEstadoObra"
+                style="@style/Widget.SiteLog.ChipEstado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="En ejecución" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvNombreObra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Titulo"
+            tools:text="Mejoramiento de la transitabilidad urbana en Av. Balta" />
+
+        <TextView
+            android:id="@+id/tvResidente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s"
+            android:drawablePadding="@dimen/espacio_xs"
+            android:gravity="center_vertical"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            app:drawableStartCompat="@drawable/ic_person"
+            app:drawableTint="@color/text_secondary"
+            tools:text="Residente: Ing. Alonso Pérez" />
+
+        <TextView
+            android:id="@+id/tvSupervisor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:drawablePadding="@dimen/espacio_xs"
+            android:gravity="center_vertical"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            app:drawableStartCompat="@drawable/ic_person"
+            app:drawableTint="@color/text_secondary"
+            tools:text="Supervisor: Ing. Diana Salazar" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="@dimen/espacio_m"
+            android:background="@color/divider" />
+
+        <!-- Resumen por estado oficial del asiento (sección 5.4) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvRegistrados"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SiteLog.NumeroChico"
+                    android:textColor="@color/estado_registrado"
+                    tools:text="3" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/estado_registrado"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvObservados"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SiteLog.NumeroChico"
+                    android:textColor="@color/estado_observado"
+                    tools:text="1" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/estado_observado"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvCerrados"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.SiteLog.NumeroChico"
+                    android:textColor="@color/estado_cerrado"
+                    tools:text="2" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/estado_cerrado"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Indicadores calculados (no son estados) -->
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            app:chipSpacingHorizontal="@dimen/espacio_m"
+            app:chipSpacingVertical="@dimen/espacio_xs">
+
+            <TextView
+                android:id="@+id/tvFrentes"
+                android:minHeight="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/espacio_xs"
+                android:gravity="center_vertical"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                app:drawableStartCompat="@drawable/ic_place"
+                app:drawableTint="@color/text_secondary"
+                tools:text="4 frentes" />
+
+            <TextView
+                android:id="@+id/tvSinAbsolver"
+                android:minHeight="24dp"
+                android:gravity="center_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                android:textColor="@color/estado_observado"
+                android:textStyle="bold"
+                tools:text="2 consultas sin absolver" />
+
+            <TextView
+                android:id="@+id/tvObraAnterior"
+                android:minHeight="24dp"
+                android:gravity="center_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/obra_anterior_chip"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                android:textColor="@color/text_secondary"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvPlazoVencido"
+                android:minHeight="24dp"
+                android:gravity="center_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                android:textColor="@color/plazo_vencido"
+                android:textStyle="bold"
+                tools:text="1 plazo vencido" />
+        </com.google.android.material.chip.ChipGroup>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

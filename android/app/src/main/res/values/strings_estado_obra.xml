@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Administrador: cambiar el estado de una obra (En ejecución, Paralizada, Concluida). -->
+<resources>
+    <string name="estado_obra_menu">Cambiar estado</string>
+    <string name="obra_estado_en_ejecucion">En ejecución</string>
+    <string name="obra_estado_paralizada">Paralizada</string>
+    <string name="obra_estado_concluida">Concluida</string>
+    <string name="estado_obra_titulo">Cambiar estado de la obra</string>
+    <string name="estado_obra_actual">Estado actual: %1$s</string>
+    <string name="estado_obra_observaciones_nota">«Con observaciones» no se elige: la obra lo muestra sola mientras tenga asientos Observados.</string>
+    <string name="estado_obra_en_ejecucion_ayuda">Los trabajos continúan con normalidad.</string>
+    <string name="estado_obra_paralizada_ayuda">Los trabajos están detenidos. El cuaderno sigue abierto para registrar la paralización.</string>
+    <string name="estado_obra_concluida_ayuda">Es definitivo: el cuaderno se cierra (solo lectura) y el Residente y el Supervisor quedan libres. Solo se permite si no hay asientos Registrados u Observados.</string>
+    <string name="estado_obra_motivo">Motivo del cambio</string>
+    <string name="estado_obra_motivo_ayuda">Queda en el historial de la obra.</string>
+    <string name="estado_obra_error_elige">Elige el nuevo estado</string>
+    <string name="estado_obra_error_motivo">Indica el motivo (al menos 5 caracteres)</string>
+    <string name="estado_obra_guardar">Cambiar estado</string>
+    <string name="estado_obra_ok">Estado de la obra actualizado</string>
+    <string name="estado_obra_confirmar_titulo">¿Concluir la obra?</string>
+    <string name="estado_obra_confirmar_mensaje">Su Cuaderno de Obra quedará cerrado y solo se podrá consultar. Esta acción no se puede deshacer.</string>
+    <string name="estado_obra_concluir">Concluir</string>
+    <string name="obra_concluida_banner">Obra concluida: su Cuaderno de Obra está cerrado y solo se puede consultar.</string>
+</resources>

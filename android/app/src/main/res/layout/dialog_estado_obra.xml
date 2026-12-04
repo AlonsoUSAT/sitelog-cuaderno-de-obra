@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Administrador: nuevo estado de la obra y motivo (PUT /obras/{id}/estado). -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/espacio_xl"
+        android:paddingTop="@dimen/espacio_s">
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progreso"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/espacio_m"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/primary" />
+
+        <TextView
+            android:id="@+id/tvError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/espacio_m"
+            android:textAppearance="@style/TextAppearance.SiteLog.Interfaz"
+            android:textColor="@color/plazo_vencido"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvActual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.SiteLog.Interfaz"
+            android:textColor="@color/text_secondary" />
+
+        <!-- Cambios anteriores con su motivo (historial_obra). -->
+        <TextView
+            android:id="@+id/tvHistorialTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:text="@string/estado_obra_historial_titulo"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            android:textColor="@color/text_secondary"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:text="@string/estado_obra_historial_cargando"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            android:textColor="@color/text_secondary" />
+
+        <RadioGroup
+            android:id="@+id/rgEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_s">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbEnEjecucion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/obra_estado_en_ejecucion" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbParalizada"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/obra_estado_paralizada" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rbConcluida"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/obra_estado_concluida" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/tvAyuda"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            android:textColor="@color/text_secondary" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilMotivo"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:hint="@string/estado_obra_motivo"
+            app:helperText="@string/estado_obra_motivo_ayuda">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etMotivo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="500"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_m"
+            android:text="@string/estado_obra_observaciones_nota"
+            android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+            android:textColor="@color/text_secondary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

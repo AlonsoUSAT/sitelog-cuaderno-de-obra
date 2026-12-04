@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background_light"
+        app:elevation="0dp">
+
+        <!-- Resumen de la obra: se oculta al desplazar la lista -->
+        <LinearLayout
+            android:id="@+id/headerObra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/espacio_l"
+            android:paddingTop="@dimen/espacio_m"
+            app:layout_scrollFlags="scroll|enterAlways">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvNombreObra"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.SiteLog.Titulo"
+                    tools:text="Mejoramiento de la transitabilidad urbana en Av. Balta" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipEstadoObra"
+                    style="@style/Widget.SiteLog.ChipEstado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/espacio_s"
+                    tools:text="En ejecución" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvResumenObra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_xs"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                tools:text="3 registrados · 1 observado · 2 cerrados · Plazo de absolución: 7 días" />
+
+            <TextView
+                android:id="@+id/tvObraAnterior"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espacio_s"
+                android:background="@color/crema_soft"
+                android:drawablePadding="@dimen/espacio_s"
+                android:padding="@dimen/espacio_s"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                android:textColor="@color/text_primary"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_lock"
+                tools:text="Estuviste a cargo de esta obra hasta el 14/11/2026."
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <!-- Filtros (Módulo 2): permanecen visibles -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/grupoFiltros"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/espacio_l"
+                android:paddingVertical="@dimen/espacio_xs"
+                app:singleLine="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipFiltroEstado"
+                    style="@style/Widget.SiteLog.ChipFiltro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_estado"
+                    app:chipIcon="@drawable/ic_arrow_drop_down"
+                    app:chipIconVisible="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipFiltroTipo"
+                    style="@style/Widget.SiteLog.ChipFiltro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_tipo"
+                    app:chipIcon="@drawable/ic_arrow_drop_down"
+                    app:chipIconVisible="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipFiltroVencido"
+                    style="@style/Widget.SiteLog.ChipFiltro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/indicador_plazo_vencido" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipFiltroFechas"
+                    style="@style/Widget.SiteLog.ChipFiltro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_fechas"
+                    app:chipIcon="@drawable/ic_arrow_drop_down"
+                    app:chipIconVisible="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipLimpiarFiltros"
+                    style="@style/Widget.SiteLog.ChipAccion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_limpiar"
+                    android:visibility="gone" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <include
+            android:id="@+id/bannerSync"
+            layout="@layout/view_banner_sync" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvAsientos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="@dimen/espacio_xs"
+                android:paddingBottom="88dp"
+                tools:listitem="@layout/item_asiento" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/pbCargando"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:visibility="gone" />
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/scrollEstados"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <include
+                        android:id="@+id/estadoVacio"
+                        layout="@layout/view_estado_vacio"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/estadoError"
+                        layout="@layout/view_estado_error"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </androidx.core.widget.NestedScrollView>
+        </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabNuevoAsiento"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/espacio_l"
+        android:text="@string/asiento_nuevo"
+        android:textAllCaps="false"
+        android:visibility="gone"
+        app:icon="@drawable/ic_add"
+        tools:visibility="visible" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de una cuenta en «Usuarios» (Administrador). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.SiteLog.Tarjeta"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/espacio_l"
+    android:layout_marginVertical="@dimen/espacio_xs"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espacio_l">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.SiteLog.CuerpoPrincipal"
+                tools:text="Ing. Luis Vera (Residente)" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipRol"
+                style="@style/Widget.SiteLog.ChipEstado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/espacio_s"
+                android:textColor="@color/primary"
+                app:chipStrokeColor="@color/primary"
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                tools:text="Residente de Obra" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:textAppearance="@style/TextAppearance.SiteLog.Interfaz"
+            android:textColor="@color/text_secondary"
+            tools:text="residente3@sitelog.pe" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espacio_xs"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvObra"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                tools:text="A cargo de OBRA-2026-CHIC-01" />
+
+            <TextView
+                android:id="@+id/tvInactivo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/usuarios_inactivo"
+                android:textAppearance="@style/TextAppearance.SiteLog.Etiqueta"
+                android:textColor="@color/plazo_vencido"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

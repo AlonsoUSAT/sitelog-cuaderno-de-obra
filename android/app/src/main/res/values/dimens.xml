@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="espacio_xs">4dp</dimen>
+    <dimen name="espacio_s">8dp</dimen>
+    <dimen name="espacio_m">12dp</dimen>
+    <dimen name="espacio_l">16dp</dimen>
+    <dimen name="espacio_xl">24dp</dimen>
+    <dimen name="espacio_xxl">32dp</dimen>
+
+    <dimen name="radio_tarjeta">24dp</dimen>
+    <dimen name="radio_boton">26dp</dimen>
+    <dimen name="radio_campo">14dp</dimen>
+    <dimen name="alto_boton">52dp</dimen>
+    <dimen name="icono_estado">72dp</dimen>
+    <dimen name="logo_login">84dp</dimen>
+    <dimen name="ancho_max_formulario">480dp</dimen>
+    <dimen name="logo_bienvenida">180dp</dimen>
+</resources>
